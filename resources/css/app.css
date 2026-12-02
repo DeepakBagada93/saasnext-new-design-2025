@@ -1,0 +1,187 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --background: 0 0% 3%;
+        --foreground: 0 0% 98%;
+
+        --card: 0 0% 7%;
+        --card-foreground: 0 0% 98%;
+
+        --popover: 0 0% 3%;
+        --popover-foreground: 0 0% 98%;
+
+        /* SaaSNext cyber cyan (#29ABE2) */
+        --primary: 198 76% 53%;
+        --primary-foreground: 0 0% 100%;
+
+        --secondary: 0 0% 15%;
+        --secondary-foreground: 0 0% 98%;
+
+        --muted: 0 0% 15%;
+        --muted-foreground: 0 0% 62%;
+
+        /* SaaSNext accent orange (#F26A2E) */
+        --accent: 18 88% 56%;
+        --accent-foreground: 0 0% 100%;
+
+        --destructive: 0 84% 60%;
+        --destructive-foreground: 0 0% 100%;
+
+        --border: 0 0% 15%;
+        --input: 0 0% 15%;
+        --ring: 198 76% 53%;
+
+        --radius: 0.75rem;
+
+        --chart-1: 198 76% 53%;
+        --chart-2: 160 70% 50%;
+        --chart-3: 18 88% 56%;
+        --chart-4: 40 90% 60%;
+        --chart-5: 198 76% 72%;
+    }
+
+    /* Forced dark mode — the dashboard is never rendered light. */
+    .dark,
+    :root {
+        color-scheme: dark;
+    }
+
+    * {
+        @apply border-border;
+    }
+
+    html {
+        @apply scroll-smooth;
+    }
+
+    body {
+        @apply bg-background font-body text-foreground antialiased;
+        background-color: hsl(var(--background));
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        @apply font-headline tracking-tight;
+    }
+
+    ::selection {
+        background-color: hsl(var(--primary) / 0.35);
+        color: hsl(var(--foreground));
+    }
+
+    ::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: hsl(var(--background));
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: hsl(var(--secondary));
+        border-radius: 9999px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: hsl(var(--primary) / 0.55);
+    }
+}
+
+@layer components {
+    .sn-panel {
+        @apply rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-md;
+    }
+
+    .sn-panel-hover {
+        @apply transition-colors hover:border-primary/40 hover:bg-white/[0.05];
+    }
+
+    .sn-glow-text {
+        @apply bg-gradient-to-r from-primary via-white to-accent bg-clip-text text-transparent;
+    }
+
+    .sn-grid-bg {
+        background-image: linear-gradient(
+                to right,
+                hsl(var(--border) / 0.35) 1px,
+                transparent 1px
+            ),
+            linear-gradient(to bottom, hsl(var(--border) / 0.35) 1px, transparent 1px);
+        background-size: 56px 56px;
+        mask-image: radial-gradient(ellipse at top, black 10%, transparent 75%);
+    }
+}
+
+@layer utilities {
+    @media print {
+        .no-print {
+            display: none !important;
+        }
+
+        body * {
+            visibility: hidden;
+        }
+
+        #invoice-print-area,
+        #invoice-print-area * {
+            visibility: visible;
+        }
+
+        #invoice-print-area {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: auto;
+            margin: 0;
+            padding: 0;
+            border: none;
+            border-radius: 0;
+            background: #ffffff !important;
+            color: #000000 !important;
+            box-shadow: none;
+        }
+
+        #invoice-print-area * {
+            color: #000000 !important;
+            border-color: #d4d4d4 !important;
+        }
+
+        @page {
+            size: A4;
+            margin: 14mm;
+        }
+    }
+
+    .animate-gradient-x {
+        background-size: 200% 200%;
+        animation: sn-gradient-x 6s ease-in-out infinite;
+    }
+
+    @keyframes sn-gradient-x {
+        0%,
+        100% {
+            background-position: 0% 50%;
+        }
+        50% {
+            background-position: 100% 50%;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+        .animate-gradient-x {
+            animation: none;
+        }
+    }
+}
