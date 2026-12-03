@@ -3,11 +3,8 @@ import { motion } from 'framer-motion';
 import {
     ArrowRight,
     ArrowUpRight,
-    Bot,
     Check,
-    Cpu,
     Package,
-    Sparkles,
     Store as StoreIcon,
 } from 'lucide-react';
 import { useMemo, useState } from 'react';
@@ -134,8 +131,8 @@ export default function StoreIndex({
                         <div className="mt-12 rounded-3xl border border-accent/30 bg-gradient-to-r from-accent/10 via-white/[0.02] to-primary/10 p-6 md:p-8">
                             <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
                                 <div className="max-w-2xl">
-                                    <span className="inline-flex items-center gap-1.5 rounded-full bg-accent px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-white">
-                                        <Sparkles className="h-3 w-3" /> All-Access Bundle
+                                    <span className="inline-flex items-center rounded-full bg-accent px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-white">
+                                        All-Access Bundle
                                     </span>
                                     <h2 className="mt-3 font-headline text-2xl font-bold text-white md:text-3xl">
                                         {vaultProduct.title}
@@ -231,31 +228,17 @@ export default function StoreIndex({
                                     transition={{ duration: 0.4, delay: index * 0.05 }}
                                 >
                                     <div className="group flex h-full flex-col overflow-hidden rounded-3xl border border-white/5 bg-white/[0.02] transition-all duration-300 hover:border-primary/40 hover:bg-white/[0.04]">
-                                        <Link
-                                            href={`/store/${product.slug}`}
-                                            className="relative flex h-40 items-center justify-center overflow-hidden border-b border-white/5 bg-gradient-to-br from-primary/10 via-transparent to-accent/5"
-                                        >
-                                            <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-primary/10 blur-3xl" />
-                                            <div className="relative flex h-16 w-16 items-center justify-center rounded-2xl border border-white/10 bg-black/40">
-                                                {product.category === 'mcp_server' ? (
-                                                    <Cpu className="h-7 w-7 text-primary" />
-                                                ) : product.category === 'ai_skill' ? (
-                                                    <Sparkles className="h-7 w-7 text-accent" />
-                                                ) : (
-                                                    <Bot className="h-7 w-7 text-primary" />
-                                                )}
-                                            </div>
-                                            {product.is_featured ? (
-                                                <span className="absolute left-4 top-4 rounded-full border border-accent/30 bg-accent/10 px-2.5 py-1 text-[9px] font-black uppercase tracking-widest text-accent">
-                                                    Featured
-                                                </span>
-                                            ) : null}
-                                        </Link>
-
                                         <div className="flex flex-1 flex-col p-6">
-                                            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-primary">
-                                                {product.category_label}
-                                            </p>
+                                            <div className="flex items-center justify-between gap-2">
+                                                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-primary">
+                                                    {product.category_label}
+                                                </p>
+                                                {product.is_featured ? (
+                                                    <span className="rounded-full border border-accent/30 bg-accent/10 px-2.5 py-0.5 text-[9px] font-black uppercase tracking-widest text-accent">
+                                                        Featured
+                                                    </span>
+                                                ) : null}
+                                            </div>
                                             <Link href={`/store/${product.slug}`}>
                                                 <h3 className="mt-2 font-headline text-xl font-bold text-white transition-colors group-hover:text-primary">
                                                     {product.title}

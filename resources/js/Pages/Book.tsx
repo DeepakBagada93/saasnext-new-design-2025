@@ -8,7 +8,6 @@ import {
     Loader2,
     PhoneCall,
     Send,
-    Sparkles,
 } from 'lucide-react';
 import { FormEvent, useEffect, useState } from 'react';
 
@@ -198,7 +197,6 @@ export default function Book() {
                             >
                                 <div className="mb-12 text-center md:text-left">
                                     <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/5 px-3 py-1 font-mono text-xs text-accent backdrop-blur-sm">
-                                        <Sparkles className="h-3.5 w-3.5" />
                                         <span>DIRECT SERVICE BOOKING</span>
                                     </div>
                                     <h1 className="mb-4 font-headline text-4xl font-bold tracking-tight text-white md:text-6xl">

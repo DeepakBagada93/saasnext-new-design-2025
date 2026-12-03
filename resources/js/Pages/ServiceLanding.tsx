@@ -1,5 +1,5 @@
 import { Head, Link } from '@inertiajs/react';
-import { ArrowRight, Bot, CheckCircle, Cpu, Globe, ShieldCheck, Sparkles, Zap } from 'lucide-react';
+import { ArrowRight, Bot, CheckCircle, Cpu, Globe, ShieldCheck, Zap } from 'lucide-react';
 
 import { CTASection } from '@/Components/site/cta-section';
 import { TextReveal } from '@/Components/site/text-reveal';
@@ -60,7 +60,7 @@ export default function ServiceLanding({
     process,
     faqs,
 }: ServiceLandingProps) {
-    const Icon = iconMap[icon] ?? Sparkles;
+    const Icon = iconMap[icon] ?? Cpu;
 
     const jsonLd = {
         '@context': 'https://schema.org',

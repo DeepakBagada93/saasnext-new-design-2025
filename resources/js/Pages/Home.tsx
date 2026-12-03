@@ -1,5 +1,5 @@
 import { Head, Link } from '@inertiajs/react';
-import { ArrowRight, CheckCircle, ShieldCheck, Sparkles, Store } from 'lucide-react';
+import { ArrowRight, ShieldCheck, Store } from 'lucide-react';
 
 import { useState } from 'react';
 
@@ -159,8 +159,8 @@ export default function Home({
                                                 {product.category_label}
                                             </span>
                                             {isVault && (
-                                                <span className="inline-flex items-center gap-1 rounded-full bg-accent px-2.5 py-1 font-mono text-[9px] font-bold uppercase tracking-widest text-white">
-                                                    <Sparkles className="h-3 w-3" /> Best Value
+                                                <span className="inline-flex items-center rounded-full bg-accent px-2.5 py-1 font-mono text-[9px] font-bold uppercase tracking-widest text-white">
+                                                    Best Value
                                                 </span>
                                             )}
                                         </div>

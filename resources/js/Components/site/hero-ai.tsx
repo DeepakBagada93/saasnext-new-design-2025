@@ -1,12 +1,12 @@
 import { Button } from '@/Components/site/ui/button';
 import { motion } from 'framer-motion';
-import { ArrowRight, Bot, Cpu, Sparkles, Store, Zap } from 'lucide-react';
+import { ArrowRight, Bot, Cpu, Layers, Store, Zap } from 'lucide-react';
 import { Link } from '@inertiajs/react';
 
 const offerCards = [
     {
         href: '/store?category=ai_skill',
-        icon: Sparkles,
+        icon: Layers,
         title: 'AI Skill Packs',
         description: 'Plug-and-play SKILL.md packs for Antigravity, Claude & Cursor.',
         tone: 'primary',

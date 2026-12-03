@@ -12,7 +12,6 @@ import {
     Download,
     Loader2,
     ShieldCheck,
-    Sparkles,
 } from 'lucide-react';
 
 import { Github } from '@/Components/site/SocialIcons';
@@ -164,8 +163,6 @@ export default function StoreShow({
                             <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-primary">
                                 {product.category === 'mcp_server' ? (
                                     <Cpu className="h-3 w-3" />
-                                ) : product.category === 'ai_skill' ? (
-                                    <Sparkles className="h-3 w-3" />
                                 ) : (
                                     <Bot className="h-3 w-3" />
                                 )}

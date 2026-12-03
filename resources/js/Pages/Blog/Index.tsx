@@ -7,7 +7,6 @@ import {
     CalendarDays,
     Clock3,
     Search,
-    Sparkles,
 } from 'lucide-react';
 import { useMemo, useState } from 'react';
 
@@ -297,8 +296,7 @@ export default function BlogIndex({ posts, featured, categories, stats }: Props)
 
                     {/* CTA */}
                     <div className="mt-24 overflow-hidden rounded-[2.5rem] border border-white/5 bg-gradient-to-br from-primary/10 via-transparent to-accent/5 p-10 text-center md:p-16">
-                        <Sparkles className="mx-auto h-7 w-7 text-accent" />
-                        <h2 className="mt-4 font-headline text-3xl font-bold md:text-4xl">
+                        <h2 className="font-headline text-3xl font-bold md:text-4xl">
                             Want this built inside your business?
                         </h2>
                         <p className="mx-auto mt-4 max-w-xl text-neutral-400">
