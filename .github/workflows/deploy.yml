@@ -63,11 +63,15 @@ jobs:
           import base64, os, re, textwrap
           s = os.environ["SSH_KEY"].replace("\r", "").strip()
           if "-----BEGIN" not in s:
-              s = base64.b64decode("".join(s.split())).decode()
-          else:
-              m = re.search(r"(-----BEGIN [^-]+-----)(.*?)(-----END [^-]+-----)", s, re.S)
-              if m:
-                  s = m.group(1) + "\n" + "\n".join(textwrap.wrap("".join(m.group(2).split()), 70)) + "\n" + m.group(3)
+              compact = "".join(s.split())
+              raw = base64.b64decode(compact)
+              if raw.startswith(b"openssh-key-v1"):
+                  s = "-----BEGIN OPENSSH PRIVATE KEY-----\n" + "\n".join(textwrap.wrap(compact, 70)) + "\n-----END OPENSSH PRIVATE KEY-----"
+              else:
+                  s = raw.decode()
+          m = re.search(r"(-----BEGIN [^-]+-----)(.*?)(-----END [^-]+-----)", s, re.S)
+          if m:
+              s = m.group(1) + "\n" + "\n".join(textwrap.wrap("".join(m.group(2).split()), 70)) + "\n" + m.group(3)
           print(s)
           PY
           chmod 600 ~/.ssh/hostinger_key
