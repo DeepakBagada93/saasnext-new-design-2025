@@ -1,11 +1,9 @@
-import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { MessageCircle, Phone } from "lucide-react";
-import { Facebook, Instagram, Linkedin, Twitter } from "@/Components/site/SocialIcons";
-import { Link } from '@inertiajs/react';
-import { cn } from "@/lib/utils";
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { MessageCircle, Phone, X } from 'lucide-react';
+import { Instagram, Linkedin } from '@/Components/site/SocialIcons';
+import { cn } from '@/lib/utils';
 
-// Custom WhatsApp Icon since Lucide might not have the brand one
 const WhatsAppIcon = ({ className }: { className?: string }) => (
     <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -22,110 +20,82 @@ interface SocialLink {
     icon: React.ElementType;
     href: string;
     label: string;
-    color: string;
 }
 
 const socialLinks: SocialLink[] = [
     {
         icon: WhatsAppIcon,
-        href: "https://wa.me/917016179234",
-        label: "WhatsApp",
-        color: "bg-primary",
+        href: 'https://wa.me/917016179234',
+        label: 'WhatsApp',
     },
     {
         icon: Instagram,
-        href: "https://instagram.com/saasnext",
-        label: "Instagram",
-        color: "bg-accent",
+        href: 'https://instagram.com/saasnext',
+        label: 'Instagram',
     },
     {
         icon: Linkedin,
-        href: "https://www.linkedin.com/company/saasnext-deepak-bagada/",
-        label: "LinkedIn",
-        color: "bg-primary",
+        href: 'https://www.linkedin.com/company/saasnext-deepak-bagada/',
+        label: 'LinkedIn',
     },
     {
         icon: Phone,
-        href: "tel:+917016179234",
-        label: "Call Us",
-        color: "bg-accent",
+        href: 'tel:+917016179234',
+        label: 'Call Us',
     },
 ];
 
 export function FloatingSocials() {
-    const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
-
-    // Animation variants
-    const containerVariants = {
-        hidden: { opacity: 0, x: -50 },
-        visible: {
-            opacity: 1,
-            x: 0,
-            transition: {
-                delay: 0.5,
-                duration: 0.5,
-                staggerChildren: 0.1,
-            },
-        },
-    };
-
-    const itemVariants = {
-        hidden: { opacity: 0, x: -20 },
-        visible: { opacity: 1, x: 0 },
-    };
+    const [isOpen, setIsOpen] = useState(false);
 
     return (
-        <motion.div
-            initial="hidden"
-            animate="visible"
-            variants={containerVariants}
-            className={cn(
-                "fixed left-4 top-1/2 -translate-y-1/2 z-50 hidden md:flex flex-col gap-4 p-3 rounded-full",
-                "bg-black/20 backdrop-blur-md border border-white/10 shadow-xl",
-                "transition-all duration-300 hover:bg-black/40"
-            )}
-        >
-            {socialLinks.map((social, index) => (
-                <motion.div
-                    key={social.label}
-                    variants={itemVariants}
-                    onMouseEnter={() => setHoveredIndex(index)}
-                    onMouseLeave={() => setHoveredIndex(null)}
-                    className="relative group"
-                >
-                    <AnimatePresence>
-                        {hoveredIndex === index && (
-                            <motion.div
-                                initial={{ opacity: 0, x: 10, scale: 0.8 }}
-                                animate={{ opacity: 1, x: 20, scale: 1 }}
-                                exit={{ opacity: 0, x: 10, scale: 0.8 }}
-                                className={cn(
-                                    "absolute left-full top-1/2 -translate-y-1/2 ml-2 px-3 py-1.5 rounded-lg text-xs font-semibold text-white whitespace-nowrap shadow-lg",
-                                    social.color
-                                )}
-                            >
-                                {social.label}
-                                {/* Little arrow pointing left */}
-                                <div className={cn("absolute left-0 top-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 rotate-45", social.color)} />
-                            </motion.div>
-                        )}
-                    </AnimatePresence>
-
-                    <Link
-                        href={social.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={cn(
-                            "flex items-center justify-center w-10 h-10 rounded-full bg-neutral-900/80 text-white shadow-md border border-neutral-800",
-                            "transition-all duration-300 group-hover:scale-110",
-                            hoveredIndex === index ? "border-transparent " + social.color : "hover:border-neutral-600"
-                        )}
-                        aria-label={social.label}
+        <div className="fixed bottom-5 left-5 z-40 flex flex-col items-start gap-2.5">
+            <AnimatePresence>
+                {isOpen ? (
+                    <motion.div
+                        initial={{ opacity: 0, y: 12, scale: 0.95 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: 12, scale: 0.95 }}
+                        transition={{ duration: 0.2 }}
+                        className="flex flex-col gap-2.5 rounded-2xl border border-white/10 bg-black/85 p-2.5 shadow-2xl backdrop-blur-md"
                     >
-                        <social.icon className={cn("w-5 h-5 transition-colors duration-300", hoveredIndex === index ? "text-white" : "text-neutral-400 group-hover:text-white")} />
-                    </Link>
-                </motion.div>
-            ))}
-        </motion.div>
+                        {socialLinks.map((social) => {
+                            const Icon = social.icon;
+                            return (
+                                <a
+                                    key={social.label}
+                                    href={social.href}
+                                    target={social.href.startsWith('http') ? '_blank' : undefined}
+                                    rel={
+                                        social.href.startsWith('http')
+                                            ? 'noopener noreferrer'
+                                            : undefined
+                                    }
+                                    aria-label={social.label}
+                                    title={social.label}
+                                    className="flex items-center gap-2.5 rounded-xl border border-white/5 bg-neutral-900/80 px-3 py-2 text-xs font-medium text-neutral-300 transition-colors hover:border-primary/40 hover:text-white"
+                                >
+                                    <Icon className="h-4 w-4 text-primary" />
+                                    <span>{social.label}</span>
+                                </a>
+                            );
+                        })}
+                    </motion.div>
+                ) : null}
+            </AnimatePresence>
+
+            <button
+                type="button"
+                onClick={() => setIsOpen((prev) => !prev)}
+                aria-expanded={isOpen}
+                aria-label={isOpen ? 'Hide social links' : 'Show social links'}
+                className={cn(
+                    'flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-black/80 text-white shadow-xl backdrop-blur-md transition-all hover:border-primary/50 hover:bg-neutral-900',
+                    isOpen && 'border-accent/50 bg-accent text-white hover:bg-accent/90',
+                )}
+            >
+                {isOpen ? <X className="h-5 w-5" /> : <MessageCircle className="h-5 w-5" />}
+            </button>
+        </div>
     );
 }
