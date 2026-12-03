@@ -146,7 +146,7 @@ export function HeroAI() {
                                 size="lg"
                                 className="rounded-xl border-white/10 bg-white/[0.02] px-8 py-7 text-base font-bold text-white backdrop-blur-sm transition-all duration-300 hover:bg-white/10"
                             >
-                                <a href="#pricing">See pricing</a>
+                                <a href="#services">Explore offers</a>
                             </Button>
                         </motion.div>
 

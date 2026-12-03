@@ -4,7 +4,6 @@ import { ArrowRight, Bot, CheckCircle, Clock, Globe, ShieldCheck, Zap } from 'lu
 import { useEffect, useRef, useState } from 'react';
 
 import { CTASection } from '@/Components/site/cta-section';
-import { CurrencyToggle, useSiteCurrency, type SiteCurrency } from '@/Components/site/currency-toggle';
 import { ServicesNav } from '@/Components/site/services-nav';
 import { TextReveal } from '@/Components/site/text-reveal';
 import { Button } from '@/Components/site/ui/button';
@@ -42,7 +41,6 @@ export default function Services({ offers }: { offers: OfferCatalog }) {
     }));
 
     const [activeService, setActiveService] = useState<string>(offers.categories[0]?.key ?? '');
-    const [currency, setCurrency] = useSiteCurrency();
     const serviceRefs = useRef<(HTMLElement | null)[]>([]);
 
     useEffect(() => {
@@ -103,13 +101,10 @@ export default function Services({ offers }: { offers: OfferCatalog }) {
                             </h1>
                             <TextReveal>
                                 <p className="max-w-xl text-xl leading-relaxed text-neutral-400 md:text-2xl">
-                                    Agentic websites, AI agents, and automation — fixed scope, fixed
-                                    price, and a written runbook at handover. No hourly guessing.
+                                    Agentic websites, AI agents, and automation — fixed scope, custom
+                                    quote, and a written runbook at handover. No hourly guessing.
                                 </p>
                             </TextReveal>
-                        </div>
-                        <div className="mt-10 flex justify-start">
-                            <CurrencyToggle currency={currency} onChange={setCurrency} />
                         </div>
                     </div>
                 </section>
@@ -163,11 +158,7 @@ export default function Services({ offers }: { offers: OfferCatalog }) {
 
                                         <div className="grid gap-5 md:grid-cols-3">
                                             {category.tiers.map((tier) => (
-                                                <TierCard
-                                                    key={tier.key}
-                                                    tier={tier}
-                                                    currency={currency}
-                                                />
+                                                <TierCard key={tier.key} tier={tier} />
                                             ))}
                                         </div>
 
@@ -212,13 +203,6 @@ export default function Services({ offers }: { offers: OfferCatalog }) {
                                             <h3 className="font-headline text-2xl font-bold text-white">
                                                 {addon.title}
                                             </h3>
-                                            <div className="mt-4 flex items-baseline gap-2">
-                                                <span className="text-3xl font-bold text-white">
-                                                    {currency === 'USD'
-                                                        ? addon.price_usd
-                                                        : addon.price}
-                                                </span>
-                                            </div>
                                             <p className="mt-4 text-sm leading-relaxed text-neutral-400">
                                                 {addon.description}
                                             </p>
@@ -281,7 +265,7 @@ export default function Services({ offers }: { offers: OfferCatalog }) {
     );
 }
 
-function TierCard({ tier, currency }: { tier: OfferTier; currency: SiteCurrency }) {
+function TierCard({ tier }: { tier: OfferTier }) {
     return (
         <div
             className={`flex flex-col rounded-[1.75rem] border p-6 ${
@@ -297,12 +281,6 @@ function TierCard({ tier, currency }: { tier: OfferTier; currency: SiteCurrency 
                         Popular
                     </span>
                 )}
-            </div>
-
-            <div className="mt-4">
-                <div className="text-2xl font-bold text-white">
-                    {currency === 'USD' ? tier.price_usd : tier.price}
-                </div>
             </div>
 
             <div className="mt-3 flex items-center gap-2 text-xs text-neutral-500">

@@ -2,9 +2,8 @@ import { Head, Link } from '@inertiajs/react';
 import { ArrowRight, Bot, CheckCircle, Globe, ShieldCheck, Zap } from 'lucide-react';
 
 import { CTASection } from '@/Components/site/cta-section';
-import { CurrencyToggle, useSiteCurrency } from '@/Components/site/currency-toggle';
 import { HeroAI } from '@/Components/site/hero-ai';
-import { Pricing, type OfferCatalog } from '@/Components/site/pricing';
+import type { OfferCatalog } from '@/Components/site/pricing';
 import { TextReveal } from '@/Components/site/text-reveal';
 import { Timeline } from '@/Components/site/timeline';
 import {
@@ -48,8 +47,6 @@ const differentiators = [
 ];
 
 export default function Home({ offers }: { offers: OfferCatalog }) {
-    const [currency, setCurrency] = useSiteCurrency();
-
     return (
         <>
             <Head title="Agentic Websites, AI Agents & AI Automation">
@@ -67,13 +64,9 @@ export default function Home({ offers }: { offers: OfferCatalog }) {
                     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                         <CreativeSectionHeader
                             title="Three ways to put AI to work"
-                            subtitle="Pick the outcome you need. Each offer is fixed-scope, fixed-price, and built to ship in weeks — not quarters."
-                            className="mb-8"
+                            subtitle="Pick the outcome you need. Each offer is fixed-scope and built to ship in weeks — not quarters."
+                            className="mb-12"
                         />
-
-                        <div className="mb-10 flex justify-center">
-                            <CurrencyToggle currency={currency} onChange={setCurrency} />
-                        </div>
 
                         <div className="grid gap-5 lg:grid-cols-3">
                             {offers.categories.map((category, index) => {
@@ -101,15 +94,6 @@ export default function Home({ offers }: { offers: OfferCatalog }) {
                                             {category.tagline}
                                         </p>
 
-                                        <div className="mt-6 flex items-baseline gap-2">
-                                            <span className="text-xs text-neutral-500">From</span>
-                                            <span className="text-2xl font-bold text-white">
-                                                {currency === 'USD'
-                                                    ? startingTier.price_usd
-                                                    : startingTier.price}
-                                            </span>
-                                        </div>
-
                                         <ul className="mt-6 flex-1 space-y-3">
                                             {startingTier.features.slice(0, 3).map((feature) => (
                                                 <li
@@ -129,12 +113,6 @@ export default function Home({ offers }: { offers: OfferCatalog }) {
                                                     <ArrowRight className="ml-2 h-4 w-4" />
                                                 </Link>
                                             </Button>
-                                            <a
-                                                href="#pricing"
-                                                className="text-center text-xs font-semibold text-primary transition-colors hover:text-primary/80"
-                                            >
-                                                Compare pricing
-                                            </a>
                                         </div>
                                     </div>
                                 );
@@ -142,8 +120,6 @@ export default function Home({ offers }: { offers: OfferCatalog }) {
                         </div>
                     </div>
                 </section>
-
-                <Pricing offers={offers} />
 
                 {/* Selected work */}
                 <section className="overflow-hidden bg-black py-20 md:py-28">
