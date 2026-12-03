@@ -59,7 +59,7 @@ jobs:
 
           SSH_PORT="${SSH_PORT:-65002}"
           mkdir -p ~/.ssh
-          printf '%s\n' "$SSH_KEY" > ~/.ssh/hostinger_key
+          printf '%s\n' "$SSH_KEY" | tr -d '\r' > ~/.ssh/hostinger_key
           chmod 600 ~/.ssh/hostinger_key
           ssh-keyscan -p "$SSH_PORT" -H "$SSH_HOST" >> ~/.ssh/known_hosts
 
