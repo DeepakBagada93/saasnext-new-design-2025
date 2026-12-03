@@ -40,7 +40,7 @@ class RequestController extends Controller
         $validated = $request->validate([
             'status' => ['required', Rule::in(array_keys(ServiceRequest::STATUSES))],
             'quote_amount' => ['nullable', 'numeric', 'min:0'],
-            'quote_currency' => ['nullable', 'string', 'max:10'],
+            'quote_currency' => ['nullable', 'string', Rule::in(['INR', 'USD'])],
             'admin_notes' => ['nullable', 'string', 'max:2000'],
         ]);
 

@@ -39,7 +39,7 @@ class BillingController extends Controller
         $validated = $request->validate([
             'user_id' => ['required', 'exists:users,id'],
             'amount' => ['nullable', 'numeric', 'min:0'],
-            'currency' => ['required', 'string', 'max:10'],
+            'currency' => ['required', 'string', Rule::in(['INR', 'USD'])],
             'status' => ['required', Rule::in(['unpaid', 'paid', 'overdue'])],
             'due_date' => ['nullable', 'date'],
             'items' => ['nullable', 'array'],
@@ -77,7 +77,7 @@ class BillingController extends Controller
         $validated = $request->validate([
             'user_id' => ['required', 'exists:users,id'],
             'amount' => ['nullable', 'numeric', 'min:0'],
-            'currency' => ['required', 'string', 'max:10'],
+            'currency' => ['required', 'string', Rule::in(['INR', 'USD'])],
             'status' => ['required', Rule::in(['unpaid', 'paid', 'overdue'])],
             'due_date' => ['nullable', 'date'],
             'items' => ['nullable', 'array'],
