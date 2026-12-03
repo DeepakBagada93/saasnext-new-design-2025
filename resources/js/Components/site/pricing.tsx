@@ -4,6 +4,7 @@ import { ArrowRight, Bot, CheckCircle, Clock, Globe, ShieldCheck, Zap } from 'lu
 import { Link } from '@inertiajs/react';
 
 import { Button } from '@/Components/site/ui/button';
+import { CurrencyToggle, useSiteCurrency } from '@/Components/site/currency-toggle';
 import { cn } from '@/lib/utils';
 
 export type OfferTier = {
@@ -48,6 +49,7 @@ const iconMap: Record<string, typeof Globe> = {
 
 export function Pricing({ offers }: { offers: OfferCatalog }) {
     const [activeIndex, setActiveIndex] = useState(0);
+    const [currency, setCurrency] = useSiteCurrency();
     const activeCategory = offers.categories[activeIndex] ?? offers.categories[0];
 
     return (
@@ -72,6 +74,9 @@ export function Pricing({ offers }: { offers: OfferCatalog }) {
                         change orders. Every build includes source ownership, a written runbook and
                         a launch call.
                     </p>
+                    <div className="mt-8 flex justify-center">
+                        <CurrencyToggle currency={currency} onChange={setCurrency} />
+                    </div>
                 </div>
 
                 {/* Entry audit */}
@@ -92,10 +97,9 @@ export function Pricing({ offers }: { offers: OfferCatalog }) {
                         <div className="flex items-end justify-between gap-4">
                             <div>
                                 <div className="text-4xl font-bold tracking-tight text-white">
-                                    {offers.audit.price}
-                                </div>
-                                <div className="mt-1 font-mono text-xs uppercase tracking-widest text-neutral-500">
-                                    or {offers.audit.price_usd}
+                                    {currency === 'USD'
+                                        ? offers.audit.price_usd
+                                        : offers.audit.price}
                                 </div>
                             </div>
                             <div className="flex items-center gap-2 text-xs text-neutral-500">
@@ -186,10 +190,7 @@ export function Pricing({ offers }: { offers: OfferCatalog }) {
 
                                     <div className="mt-5">
                                         <div className="text-3xl font-bold tracking-tight text-white">
-                                            {tier.price}
-                                        </div>
-                                        <div className="mt-1 font-mono text-[11px] uppercase tracking-widest text-neutral-500">
-                                            or {tier.price_usd}
+                                            {currency === 'USD' ? tier.price_usd : tier.price}
                                         </div>
                                     </div>
 
@@ -261,9 +262,8 @@ export function Pricing({ offers }: { offers: OfferCatalog }) {
                                     </p>
                                 </div>
                                 <div className="text-right">
-                                    <div className="text-xl font-bold text-white">{addon.price}</div>
-                                    <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">
-                                        or {addon.price_usd}
+                                    <div className="text-xl font-bold text-white">
+                                        {currency === 'USD' ? addon.price_usd : addon.price}
                                     </div>
                                 </div>
                             </div>

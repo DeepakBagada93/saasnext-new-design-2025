@@ -2,6 +2,7 @@ import { Head, Link } from '@inertiajs/react';
 import { ArrowRight, Bot, CheckCircle, Globe, ShieldCheck, Zap } from 'lucide-react';
 
 import { CTASection } from '@/Components/site/cta-section';
+import { CurrencyToggle, useSiteCurrency } from '@/Components/site/currency-toggle';
 import { HeroAI } from '@/Components/site/hero-ai';
 import { Pricing, type OfferCatalog } from '@/Components/site/pricing';
 import { TextReveal } from '@/Components/site/text-reveal';
@@ -47,6 +48,8 @@ const differentiators = [
 ];
 
 export default function Home({ offers }: { offers: OfferCatalog }) {
+    const [currency, setCurrency] = useSiteCurrency();
+
     return (
         <>
             <Head title="Agentic Websites, AI Agents & AI Automation">
@@ -65,8 +68,12 @@ export default function Home({ offers }: { offers: OfferCatalog }) {
                         <CreativeSectionHeader
                             title="Three ways to put AI to work"
                             subtitle="Pick the outcome you need. Each offer is fixed-scope, fixed-price, and built to ship in weeks — not quarters."
-                            className="mb-12"
+                            className="mb-8"
                         />
+
+                        <div className="mb-10 flex justify-center">
+                            <CurrencyToggle currency={currency} onChange={setCurrency} />
+                        </div>
 
                         <div className="grid gap-5 lg:grid-cols-3">
                             {offers.categories.map((category, index) => {
@@ -97,10 +104,9 @@ export default function Home({ offers }: { offers: OfferCatalog }) {
                                         <div className="mt-6 flex items-baseline gap-2">
                                             <span className="text-xs text-neutral-500">From</span>
                                             <span className="text-2xl font-bold text-white">
-                                                {startingTier.price}
-                                            </span>
-                                            <span className="font-mono text-[10px] uppercase tracking-widest text-neutral-600">
-                                                / {startingTier.price_usd}
+                                                {currency === 'USD'
+                                                    ? startingTier.price_usd
+                                                    : startingTier.price}
                                             </span>
                                         </div>
 
