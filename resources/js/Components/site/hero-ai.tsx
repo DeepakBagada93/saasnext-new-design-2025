@@ -1,35 +1,35 @@
 import { Button } from '@/Components/site/ui/button';
 import { motion } from 'framer-motion';
-import { ArrowRight, Bot, Calendar, Globe, Store, Zap } from 'lucide-react';
+import { ArrowRight, Bot, Cpu, Sparkles, Store, Zap } from 'lucide-react';
 import { Link } from '@inertiajs/react';
 
 const offerCards = [
     {
-        href: '/agentic-websites',
-        icon: Globe,
-        title: 'Agentic Websites',
-        description: 'Sites that answer, qualify, and convert.',
+        href: '/store?category=ai_skill',
+        icon: Sparkles,
+        title: 'AI Skill Packs',
+        description: 'Plug-and-play SKILL.md packs for Antigravity, Claude & Cursor.',
         tone: 'primary',
     },
     {
-        href: '/ai-agents',
-        icon: Bot,
-        title: 'AI Agents',
-        description: 'Support, sales, and ops agents with guardrails.',
+        href: '/store?category=mcp_server',
+        icon: Cpu,
+        title: 'MCP Servers',
+        description: 'Production TypeScript servers with guardrails & RBAC.',
         tone: 'accent',
     },
     {
-        href: '/services#ai-automation',
+        href: '/store?category=ai_automation',
         icon: Zap,
-        title: 'AI Automation',
-        description: 'Remove the manual steps, keep the approvals.',
+        title: 'Automation Kits',
+        description: 'Importable n8n & WhatsApp lead qualification blueprints.',
         tone: 'primary',
     },
     {
-        href: '/store',
-        icon: Store,
-        title: 'AI Store',
-        description: 'Prebuilt agents, plugins, and skill packs.',
+        href: '/store/all-access-skill-vault',
+        icon: Bot,
+        title: 'All-Access Vault',
+        description: 'Unlock every skill, MCP server & 1 year of new drops.',
         tone: 'accent',
     },
 ] as const;
@@ -90,7 +90,7 @@ export function HeroAI() {
                                 className="group inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-2 font-mono text-xs text-primary backdrop-blur-md transition-colors hover:bg-primary/10 md:text-sm"
                             >
                                 <Store className="h-4 w-4 text-accent" />
-                                <span>AI Store is live — prebuilt systems</span>
+                                <span>AI Skill Store — instant download via UPI</span>
                                 <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
                             </motion.div>
                         </Link>
@@ -102,11 +102,11 @@ export function HeroAI() {
                             transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
                             className="font-headline text-4xl font-black leading-[1.05] tracking-tight text-white sm:text-5xl md:text-7xl will-change-transform"
                         >
-                            Agentic websites, AI agents,{' '}
+                            AI Skills, MCP Servers{' '}
                             <br className="hidden sm:block" />
-                            and automation that{' '}
+                            &amp; Automation Kits{' '}
                             <span className="animate-gradient-x bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent">
-                                run real work.
+                                ready to ship.
                             </span>
                         </motion.h1>
 
@@ -117,11 +117,12 @@ export function HeroAI() {
                             transition={{ duration: 0.65, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
                             className="mx-auto max-w-2xl text-base leading-relaxed text-neutral-400 sm:text-lg md:text-xl lg:mx-0 will-change-transform"
                         >
-                            We design, build, and ship AI systems for growing businesses — fixed
-                            scope, fixed price, live in weeks. You own the code and the data.
+                            Skip months of prompt trial-and-error. Buy battle-tested AI skill packs,
+                            n8n blueprints, and starter kits with instant Razorpay UPI &amp; USD
+                            checkout.
                         </motion.p>
 
-                        {/* Actions: Book a fit call and see pricing */}
+                        {/* Actions: Browse store and unlock vault */}
                         <motion.div
                             initial={{ opacity: 0, y: 14 }}
                             animate={{ opacity: 1, y: 0 }}
@@ -133,9 +134,9 @@ export function HeroAI() {
                                 size="lg"
                                 className="flex items-center justify-center gap-2.5 rounded-xl border border-accent/20 bg-accent px-8 py-7 text-base font-bold text-white shadow-[0_0_25px_rgba(242,106,46,0.25)] transition-all duration-300 hover:bg-accent/90 hover:shadow-[0_0_35px_rgba(242,106,46,0.4)]"
                             >
-                                <Link href="/contact">
-                                    <Calendar className="h-5 w-5" />
-                                    Book a fit call
+                                <Link href="/store">
+                                    <Store className="h-5 w-5" />
+                                    Browse AI Skills
                                     <ArrowRight className="h-5 w-5" />
                                 </Link>
                             </Button>
@@ -146,7 +147,9 @@ export function HeroAI() {
                                 size="lg"
                                 className="rounded-xl border-white/10 bg-white/[0.02] px-8 py-7 text-base font-bold text-white backdrop-blur-sm transition-all duration-300 hover:bg-white/10"
                             >
-                                <a href="#services">Explore offers</a>
+                                <Link href="/store/all-access-skill-vault">
+                                    Unlock All-Access Vault
+                                </Link>
                             </Button>
                         </motion.div>
 
@@ -158,21 +161,21 @@ export function HeroAI() {
                             className="mx-auto grid max-w-md grid-cols-3 gap-4 border-t border-white/5 pt-8 lg:mx-0"
                         >
                             <div className="space-y-1">
-                                <div className="text-xl font-black text-white sm:text-3xl">25+</div>
+                                <div className="text-xl font-black text-white sm:text-3xl">₹199+</div>
                                 <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">
-                                    Builds shipped
+                                    Skills from
                                 </div>
                             </div>
                             <div className="space-y-1">
-                                <div className="text-xl font-black text-white sm:text-3xl">3–8</div>
+                                <div className="text-xl font-black text-white sm:text-3xl">UPI</div>
                                 <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">
-                                    Weeks to launch
+                                    Instant checkout
                                 </div>
                             </div>
                             <div className="space-y-1">
                                 <div className="text-xl font-black text-white sm:text-3xl">100%</div>
                                 <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">
-                                    Code ownership
+                                    Source ownership
                                 </div>
                             </div>
                         </motion.div>
@@ -225,10 +228,10 @@ export function HeroAI() {
 
                             <div className="mt-5 flex items-center justify-between rounded-xl border border-white/5 bg-black/40 px-4 py-3">
                                 <span className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">
-                                    Source code included
+                                    UPI · Cards · USD
                                 </span>
                                 <span className="font-mono text-[10px] uppercase tracking-widest text-primary">
-                                    Ship in weeks
+                                    Instant ZIP delivery
                                 </span>
                             </div>
                         </motion.div>

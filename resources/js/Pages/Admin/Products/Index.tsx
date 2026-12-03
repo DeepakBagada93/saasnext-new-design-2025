@@ -53,7 +53,9 @@ interface Product {
     short_description: string;
     full_description: string;
     price_inr: number;
+    compare_price_inr: number | null;
     price_usd: number;
+    compare_price_usd: number | null;
     compatibility: string[];
     features: string[];
     demo_url: string | null;
@@ -77,7 +79,9 @@ interface ProductForm {
     short_description: string;
     full_description: string;
     price_inr: string;
+    compare_price_inr: string;
     price_usd: string;
+    compare_price_usd: string;
     demo_url: string;
     github_repo_url: string;
     is_featured: boolean;
@@ -94,7 +98,9 @@ const emptyForm: ProductForm = {
     short_description: '',
     full_description: '',
     price_inr: '0',
+    compare_price_inr: '',
     price_usd: '0',
+    compare_price_usd: '',
     demo_url: '',
     github_repo_url: '',
     is_featured: false,
@@ -157,7 +163,9 @@ export default function AdminProductsIndex({
             short_description: product.short_description,
             full_description: product.full_description,
             price_inr: String(product.price_inr),
+            compare_price_inr: product.compare_price_inr !== null ? String(product.compare_price_inr) : '',
             price_usd: String(product.price_usd),
+            compare_price_usd: product.compare_price_usd !== null ? String(product.compare_price_usd) : '',
             demo_url: product.demo_url ?? '',
             github_repo_url: product.github_repo_url ?? '',
             is_featured: product.is_featured,
@@ -456,6 +464,33 @@ export default function AdminProductsIndex({
                                 {errors.price_usd && (
                                     <p className="text-xs text-red-400">{errors.price_usd}</p>
                                 )}
+                            </div>
+                        </div>
+
+                        <div className="grid gap-4 sm:grid-cols-2">
+                            <div className="space-y-2">
+                                <Label htmlFor="compare-price-inr">Compare Price (INR, optional)</Label>
+                                <Input
+                                    id="compare-price-inr"
+                                    type="number"
+                                    min={0}
+                                    step="0.01"
+                                    value={data.compare_price_inr}
+                                    onChange={(event) => setData('compare_price_inr', event.target.value)}
+                                    placeholder="e.g. 1499"
+                                />
+                            </div>
+                            <div className="space-y-2">
+                                <Label htmlFor="compare-price-usd">Compare Price (USD, optional)</Label>
+                                <Input
+                                    id="compare-price-usd"
+                                    type="number"
+                                    min={0}
+                                    step="0.01"
+                                    value={data.compare_price_usd}
+                                    onChange={(event) => setData('compare_price_usd', event.target.value)}
+                                    placeholder="e.g. 29"
+                                />
                             </div>
                         </div>
 

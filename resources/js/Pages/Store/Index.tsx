@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { useMemo, useState } from 'react';
 
+import { CurrencyToggle, useSiteCurrency } from '@/Components/site/currency-toggle';
 import { Button } from '@/Components/site/ui/button';
 import { cn } from '@/lib/utils';
 
@@ -23,7 +24,9 @@ export interface StoreProduct {
     short_description: string;
     full_description: string;
     price_inr: number;
+    compare_price_inr: number | null;
     price_usd: number;
+    compare_price_usd: number | null;
     compatibility: string[];
     features: string[];
     demo_url: string | null;
@@ -44,6 +47,13 @@ const formatInr = (amount: number) =>
         maximumFractionDigits: 0,
     }).format(amount);
 
+const formatUsd = (amount: number) =>
+    new Intl.NumberFormat('en-US', {
+        style: 'currency',
+        currency: 'USD',
+        maximumFractionDigits: 0,
+    }).format(amount);
+
 export default function StoreIndex({
     products,
     categories,
@@ -51,7 +61,18 @@ export default function StoreIndex({
     products: StoreProduct[];
     categories: Category[];
 }) {
-    const [activeCategory, setActiveCategory] = useState('all');
+    const initialCategory =
+        typeof window !== 'undefined'
+            ? new URLSearchParams(window.location.search).get('category') || 'all'
+            : 'all';
+    const [activeCategory, setActiveCategory] = useState(
+        categories.some((c) => c.value === initialCategory) ? initialCategory : 'all',
+    );
+    const [currency, setCurrency] = useSiteCurrency();
+    const vaultProduct = useMemo(
+        () => products.find((p) => p.slug === 'all-access-skill-vault') ?? null,
+        [products],
+    );
 
     const filtered = useMemo(
         () =>
@@ -90,16 +111,61 @@ export default function StoreIndex({
                         </p>
                         <div className="mt-8 flex flex-wrap items-center justify-center gap-3 text-xs font-mono uppercase tracking-widest text-neutral-500">
                             <span className="inline-flex items-center gap-2">
+                                <Check className="h-3.5 w-3.5 text-primary" /> UPI / Cards / USD
+                            </span>
+                            <span className="inline-flex items-center gap-2">
+                                <Check className="h-3.5 w-3.5 text-primary" /> Instant download
+                            </span>
+                            <span className="inline-flex items-center gap-2">
                                 <Check className="h-3.5 w-3.5 text-primary" /> Full source code
                             </span>
-                            <span className="inline-flex items-center gap-2">
-                                <Check className="h-3.5 w-3.5 text-primary" /> Docker ready
-                            </span>
-                            <span className="inline-flex items-center gap-2">
-                                <Check className="h-3.5 w-3.5 text-primary" /> Setup docs
-                            </span>
+                        </div>
+                        <div className="mt-8 flex justify-center">
+                            <CurrencyToggle currency={currency} onChange={setCurrency} />
                         </div>
                     </div>
+
+                    {vaultProduct ? (
+                        <div className="mt-12 rounded-3xl border border-accent/30 bg-gradient-to-r from-accent/10 via-white/[0.02] to-primary/10 p-6 md:p-8">
+                            <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+                                <div className="max-w-2xl">
+                                    <span className="inline-flex items-center gap-1.5 rounded-full bg-accent px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-white">
+                                        <Sparkles className="h-3 w-3" /> All-Access Bundle
+                                    </span>
+                                    <h2 className="mt-3 font-headline text-2xl font-bold text-white md:text-3xl">
+                                        {vaultProduct.title}
+                                    </h2>
+                                    <p className="mt-2 text-sm text-neutral-300">
+                                        {vaultProduct.short_description}
+                                    </p>
+                                </div>
+                                <div className="flex shrink-0 flex-col items-start gap-3 md:items-end">
+                                    <div className="flex items-baseline gap-2.5">
+                                        <span className="font-headline text-3xl font-bold text-white">
+                                            {currency === 'USD'
+                                                ? formatUsd(vaultProduct.price_usd)
+                                                : formatInr(vaultProduct.price_inr)}
+                                        </span>
+                                        {currency === 'USD' && vaultProduct.compare_price_usd ? (
+                                            <span className="font-mono text-sm text-neutral-400 line-through">
+                                                {formatUsd(vaultProduct.compare_price_usd)}
+                                            </span>
+                                        ) : null}
+                                        {currency === 'INR' && vaultProduct.compare_price_inr ? (
+                                            <span className="font-mono text-sm text-neutral-400 line-through">
+                                                {formatInr(vaultProduct.compare_price_inr)}
+                                            </span>
+                                        ) : null}
+                                    </div>
+                                    <Button asChild variant="accent" className="rounded-xl px-6">
+                                        <Link href={vaultProduct.url}>
+                                            Unlock Vault <ArrowRight className="ml-2 h-4 w-4" />
+                                        </Link>
+                                    </Button>
+                                </div>
+                            </div>
+                        </div>
+                    ) : null}
 
                     <div className="mt-16 flex flex-wrap justify-center gap-2">
                         <button
@@ -185,14 +251,35 @@ export default function StoreIndex({
                                             <div className="mt-6 flex items-end justify-between border-t border-white/5 pt-4">
                                                 <div>
                                                     <p className="text-[9px] font-black uppercase tracking-widest text-neutral-500">
-                                                        One-time
+                                                        One-time · {currency}
                                                     </p>
-                                                    <p className="font-headline text-lg font-bold text-white">
-                                                        {formatInr(product.price_inr)}
-                                                    </p>
-                                                    <p className="font-mono text-[10px] text-neutral-500">
-                                                        ~ ${product.price_usd.toFixed(0)} USD
-                                                    </p>
+                                                    <div className="mt-0.5 flex items-baseline gap-2">
+                                                        <p className="font-headline text-lg font-bold text-white">
+                                                            {currency === 'USD'
+                                                                ? formatUsd(product.price_usd)
+                                                                : formatInr(product.price_inr)}
+                                                        </p>
+                                                        {currency === 'USD' &&
+                                                        product.compare_price_usd &&
+                                                        product.compare_price_usd >
+                                                            product.price_usd ? (
+                                                            <span className="font-mono text-xs text-neutral-500 line-through">
+                                                                {formatUsd(
+                                                                    product.compare_price_usd,
+                                                                )}
+                                                            </span>
+                                                        ) : null}
+                                                        {currency === 'INR' &&
+                                                        product.compare_price_inr &&
+                                                        product.compare_price_inr >
+                                                            product.price_inr ? (
+                                                            <span className="font-mono text-xs text-neutral-500 line-through">
+                                                                {formatInr(
+                                                                    product.compare_price_inr,
+                                                                )}
+                                                            </span>
+                                                        ) : null}
+                                                    </div>
                                                 </div>
                                                 <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 transition-all group-hover:border-primary group-hover:bg-primary/10">
                                                     <ArrowUpRight className="h-4 w-4 text-neutral-400 transition-colors group-hover:text-primary" />

@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 
 import { Github } from '@/Components/site/SocialIcons';
+import { useSiteCurrency } from '@/Components/site/currency-toggle';
 import { Button } from '@/Components/site/ui/button';
 import {
     openRazorpayCheckout,
@@ -39,15 +40,27 @@ const formatUsd = (amount: number) =>
         maximumFractionDigits: 0,
     }).format(amount);
 
-export default function StoreShow({ product }: { product: StoreProduct }) {
+export default function StoreShow({
+    product,
+    vaultProduct = null,
+}: {
+    product: StoreProduct;
+    vaultProduct?: StoreProduct | null;
+}) {
     const { auth } = usePage<PageProps>().props;
-    const [currency, setCurrency] = useState<SupportedCurrency>('INR');
+    const [currency, setCurrency] = useSiteCurrency();
     const [guestName, setGuestName] = useState('');
     const [guestEmail, setGuestEmail] = useState('');
     const [processing, setProcessing] = useState(false);
     const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
     const activePrice = currency === 'USD' ? product.price_usd : product.price_inr;
+    const comparePrice =
+        currency === 'USD' ? product.compare_price_usd : product.compare_price_inr;
+    const savingsPercent =
+        comparePrice && comparePrice > activePrice
+            ? Math.round(((comparePrice - activePrice) / comparePrice) * 100)
+            : null;
 
     const productJsonLd = {
         '@context': 'https://schema.org',
@@ -241,11 +254,25 @@ export default function StoreShow({ product }: { product: StoreProduct }) {
                                             </div>
                                         </div>
 
-                                        <p className="mt-3 font-headline text-4xl font-bold tracking-tight">
-                                            {currency === 'USD'
-                                                ? formatUsd(product.price_usd)
-                                                : formatInr(product.price_inr)}
-                                        </p>
+                                        <div className="mt-3 flex flex-wrap items-baseline gap-3">
+                                            <p className="font-headline text-4xl font-bold tracking-tight">
+                                                {currency === 'USD'
+                                                    ? formatUsd(product.price_usd)
+                                                    : formatInr(product.price_inr)}
+                                            </p>
+                                            {comparePrice && comparePrice > activePrice ? (
+                                                <span className="font-mono text-base text-neutral-500 line-through">
+                                                    {currency === 'USD'
+                                                        ? formatUsd(comparePrice)
+                                                        : formatInr(comparePrice)}
+                                                </span>
+                                            ) : null}
+                                            {savingsPercent ? (
+                                                <span className="rounded-full bg-accent/15 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-widest text-accent">
+                                                    Save {savingsPercent}%
+                                                </span>
+                                            ) : null}
+                                        </div>
                                         <p className="mt-1 font-mono text-xs text-neutral-500">
                                             {currency === 'USD'
                                                 ? `or ${formatInr(product.price_inr)} INR (UPI / Card)`
@@ -339,6 +366,37 @@ export default function StoreShow({ product }: { product: StoreProduct }) {
                                     </div>
                                 </div>
 
+                                {vaultProduct ? (
+                                    <div className="rounded-3xl border border-accent/25 bg-accent/[0.04] p-6">
+                                        <p className="font-mono text-[10px] font-bold uppercase tracking-[0.25em] text-accent">
+                                            Best Value Bundle
+                                        </p>
+                                        <h3 className="mt-2 font-headline text-lg font-bold text-white">
+                                            Unlock All 14+ Skills &amp; Kits
+                                        </h3>
+                                        <p className="mt-1.5 text-xs leading-relaxed text-neutral-400">
+                                            Get this skill plus every MCP server, workflow, and 1
+                                            year of new drops for{' '}
+                                            <span className="font-bold text-white">
+                                                {currency === 'USD'
+                                                    ? formatUsd(vaultProduct.price_usd)
+                                                    : formatInr(vaultProduct.price_inr)}
+                                            </span>
+                                            .
+                                        </p>
+                                        <Button
+                                            asChild
+                                            variant="outline"
+                                            className="mt-4 w-full rounded-xl border-accent/30 text-xs font-bold uppercase tracking-widest hover:bg-accent hover:text-white"
+                                        >
+                                            <Link href={vaultProduct.url}>
+                                                View All-Access Vault
+                                                <ArrowUpRight className="ml-1.5 h-3.5 w-3.5" />
+                                            </Link>
+                                        </Button>
+                                    </div>
+                                ) : null}
+
                                 <div className="space-y-4 rounded-3xl border border-white/5 bg-white/[0.02] p-6">
                                     <div className="flex items-center gap-3 text-sm text-neutral-400">
                                         <Download className="h-4 w-4 text-primary" />
@@ -353,6 +411,37 @@ export default function StoreShow({ product }: { product: StoreProduct }) {
                                         Commercial license
                                     </div>
                                 </div>
+
+                                {vaultProduct ? (
+                                    <div className="rounded-3xl border border-accent/25 bg-accent/[0.04] p-6">
+                                        <p className="font-mono text-[10px] font-bold uppercase tracking-[0.25em] text-accent">
+                                            Best Value Bundle
+                                        </p>
+                                        <h3 className="mt-2 font-headline text-lg font-bold text-white">
+                                            Unlock All 14+ Skills &amp; Kits
+                                        </h3>
+                                        <p className="mt-1.5 text-xs leading-relaxed text-neutral-400">
+                                            Get this skill plus every MCP server, workflow, and 1
+                                            year of new drops for{' '}
+                                            <span className="font-bold text-white">
+                                                {currency === 'USD'
+                                                    ? formatUsd(vaultProduct.price_usd)
+                                                    : formatInr(vaultProduct.price_inr)}
+                                            </span>
+                                            .
+                                        </p>
+                                        <Button
+                                            asChild
+                                            variant="outline"
+                                            className="mt-4 w-full rounded-xl border-accent/30 text-xs font-bold uppercase tracking-widest hover:bg-accent hover:text-white"
+                                        >
+                                            <Link href={vaultProduct.url}>
+                                                View All-Access Vault
+                                                <ArrowUpRight className="ml-1.5 h-3.5 w-3.5" />
+                                            </Link>
+                                        </Button>
+                                    </div>
+                                ) : null}
 
                                 <Button asChild variant="ghost" className="w-full rounded-xl">
                                     <Link href="/store">Browse more products</Link>

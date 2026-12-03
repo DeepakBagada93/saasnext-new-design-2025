@@ -27,8 +27,13 @@ class StoreController extends Controller
 
     public function show(AiProduct $product): Response
     {
+        $vaultProduct = $product->slug === 'all-access-skill-vault'
+            ? null
+            : AiProduct::query()->where('slug', 'all-access-skill-vault')->first();
+
         return Inertia::render('Store/Show', [
             'product' => $this->toArray($product),
+            'vaultProduct' => $vaultProduct ? $this->toArray($vaultProduct) : null,
         ]);
     }
 
@@ -45,7 +50,9 @@ class StoreController extends Controller
             'short_description' => $product->short_description,
             'full_description' => $product->full_description,
             'price_inr' => (float) $product->price_inr,
+            'compare_price_inr' => $product->compare_price_inr !== null ? (float) $product->compare_price_inr : null,
             'price_usd' => (float) $product->price_usd,
+            'compare_price_usd' => $product->compare_price_usd !== null ? (float) $product->compare_price_usd : null,
             'compatibility' => $product->compatibility ?? [],
             'features' => $product->features ?? [],
             'demo_url' => $product->demo_url,
