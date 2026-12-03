@@ -10,6 +10,8 @@ class AiProductSeeder extends Seeder
     public function run(): void
     {
         foreach ($this->products() as $product) {
+            $product['download_file_path'] ??= 'downloads/'.$product['slug'].'.zip';
+
             AiProduct::query()->updateOrCreate(
                 ['slug' => $product['slug']],
                 $product,
