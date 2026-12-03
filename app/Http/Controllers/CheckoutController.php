@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Razorpay\Api\Errors\SignatureVerificationError;
 
@@ -65,6 +66,10 @@ class CheckoutController extends Controller
             return response()->json([
                 'free' => true,
                 'order_number' => $order->order_number,
+                'license_key' => $order->license_key,
+                'download_url' => $product->download_file_path
+                    ? Storage::disk('public')->url($product->download_file_path)
+                    : null,
                 'redirect_url' => route('client.library'),
             ]);
         }
@@ -206,6 +211,10 @@ class CheckoutController extends Controller
                 'status' => 'ok',
                 'type' => 'order',
                 'order_number' => $order->order_number,
+                'license_key' => $order->license_key,
+                'download_url' => $order->aiProduct?->download_file_path
+                    ? Storage::disk('public')->url($order->aiProduct->download_file_path)
+                    : null,
                 'redirect_url' => route('client.library'),
             ]);
         }

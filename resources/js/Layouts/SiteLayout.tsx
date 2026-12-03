@@ -97,17 +97,10 @@ function Header() {
                                     <div className="flex-grow" />
                                     <div className="space-y-2">
                                         <Button className="w-full" variant="accent" asChild>
-                                            <Link href="/contact" onClick={() => setIsMobileMenuOpen(false)}>
-                                                Book a fit call
+                                            <Link href="/store" onClick={() => setIsMobileMenuOpen(false)}>
+                                                Browse AI Store
                                             </Link>
                                         </Button>
-                                        <Link
-                                            href="/login"
-                                            onClick={() => setIsMobileMenuOpen(false)}
-                                            className="block pt-2 text-center text-sm text-foreground/60 transition-colors hover:text-primary"
-                                        >
-                                            Client login
-                                        </Link>
                                     </div>
                                 </div>
                             </SheetContent>
@@ -132,14 +125,8 @@ function Header() {
                         ))}
                     </nav>
                     <div className="flex items-center justify-end space-x-4">
-                        <Link
-                            href="/login"
-                            className="text-sm font-medium text-foreground/60 transition-colors hover:text-primary"
-                        >
-                            Client login
-                        </Link>
                         <Button className="rounded-full" variant="accent" asChild>
-                            <Link href="/contact">Book a fit call</Link>
+                            <Link href="/store">Browse AI Store</Link>
                         </Button>
                     </div>
                 </div>

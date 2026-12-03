@@ -1,9 +1,15 @@
 import { Head, Link } from '@inertiajs/react';
 import { ArrowRight, CheckCircle, ShieldCheck, Sparkles, Store } from 'lucide-react';
 
+import { useState } from 'react';
+
 import { CTASection } from '@/Components/site/cta-section';
 import { CurrencyToggle, useSiteCurrency } from '@/Components/site/currency-toggle';
 import { HeroAI } from '@/Components/site/hero-ai';
+import {
+    QuickCheckoutModal,
+    type CheckoutModalProduct,
+} from '@/Components/site/quick-checkout-modal';
 import { TextReveal } from '@/Components/site/text-reveal';
 import { Timeline } from '@/Components/site/timeline';
 import {
@@ -92,6 +98,7 @@ export default function Home({
     featuredProducts?: FeaturedStoreProduct[];
 }) {
     const [currency, setCurrency] = useSiteCurrency();
+    const [checkoutProduct, setCheckoutProduct] = useState<CheckoutModalProduct | null>(null);
 
     return (
         <>
@@ -189,16 +196,26 @@ export default function Home({
                                             )}
                                         </div>
 
-                                        <Button
-                                            asChild
-                                            variant={isVault ? 'accent' : 'outline'}
-                                            className="mt-5 w-full rounded-xl border-white/10"
-                                        >
-                                            <Link href={product.url}>
-                                                View &amp; Buy
-                                                <ArrowRight className="ml-2 h-4 w-4" />
-                                            </Link>
-                                        </Button>
+                                        <div className="mt-5 flex gap-2.5">
+                                            <Button
+                                                type="button"
+                                                variant={isVault ? 'accent' : 'default'}
+                                                onClick={() => setCheckoutProduct(product)}
+                                                className="flex-1 rounded-xl"
+                                            >
+                                                Buy Now
+                                            </Button>
+                                            <Button
+                                                asChild
+                                                variant="outline"
+                                                className="rounded-xl border-white/10"
+                                            >
+                                                <Link href={product.url}>
+                                                    Details
+                                                    <ArrowRight className="ml-1.5 h-4 w-4" />
+                                                </Link>
+                                            </Button>
+                                        </div>
                                     </div>
                                 );
                             })}
@@ -306,6 +323,11 @@ export default function Home({
 
                 <CTASection />
             </div>
+
+            <QuickCheckoutModal
+                product={checkoutProduct}
+                onClose={() => setCheckoutProduct(null)}
+            />
         </>
     );
 }

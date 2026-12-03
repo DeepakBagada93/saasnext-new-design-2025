@@ -67,10 +67,19 @@ export function loadRazorpayScript(): Promise<void> {
     return scriptPromise;
 }
 
+export interface RazorpayVerifyResponse {
+    status?: string;
+    type?: string;
+    order_number?: string;
+    license_key?: string | null;
+    download_url?: string | null;
+    redirect_url?: string;
+}
+
 export async function openRazorpayCheckout(
     payload: RazorpayOrderPayload,
     callbacks: {
-        onSuccess: (redirectUrl: string) => void;
+        onSuccess: (redirectUrl: string, data?: RazorpayVerifyResponse) => void;
         onError: (message: string) => void;
         onDismiss?: () => void;
     },
@@ -100,13 +109,13 @@ export async function openRazorpayCheckout(
         },
         handler: async (response: RazorpaySuccessResponse) => {
             try {
-                const { data } = await axios.post<{ redirect_url?: string }>('/checkout/razorpay/verify', {
+                const { data } = await axios.post<RazorpayVerifyResponse>('/checkout/razorpay/verify', {
                     razorpay_order_id: response.razorpay_order_id,
                     razorpay_payment_id: response.razorpay_payment_id,
                     razorpay_signature: response.razorpay_signature,
                 });
 
-                callbacks.onSuccess(data.redirect_url || '/client/library');
+                callbacks.onSuccess(data.redirect_url || '/client/library', data);
             } catch (err: unknown) {
                 const message = axios.isAxiosError(err)
                     ? err.response?.data?.message || 'Payment verification failed.'

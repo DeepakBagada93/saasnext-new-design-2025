@@ -13,6 +13,10 @@ import {
 import { useMemo, useState } from 'react';
 
 import { CurrencyToggle, useSiteCurrency } from '@/Components/site/currency-toggle';
+import {
+    QuickCheckoutModal,
+    type CheckoutModalProduct,
+} from '@/Components/site/quick-checkout-modal';
 import { Button } from '@/Components/site/ui/button';
 import { cn } from '@/lib/utils';
 
@@ -69,6 +73,7 @@ export default function StoreIndex({
         categories.some((c) => c.value === initialCategory) ? initialCategory : 'all',
     );
     const [currency, setCurrency] = useSiteCurrency();
+    const [checkoutProduct, setCheckoutProduct] = useState<CheckoutModalProduct | null>(null);
     const vaultProduct = useMemo(
         () => products.find((p) => p.slug === 'all-access-skill-vault') ?? null,
         [products],
@@ -157,11 +162,21 @@ export default function StoreIndex({
                                             </span>
                                         ) : null}
                                     </div>
-                                    <Button asChild variant="accent" className="rounded-xl px-6">
-                                        <Link href={vaultProduct.url}>
-                                            Unlock Vault <ArrowRight className="ml-2 h-4 w-4" />
-                                        </Link>
-                                    </Button>
+                                    <div className="flex flex-wrap gap-2">
+                                        <Button
+                                            type="button"
+                                            variant="accent"
+                                            onClick={() => setCheckoutProduct(vaultProduct)}
+                                            className="rounded-xl px-6"
+                                        >
+                                            Buy Vault Now
+                                        </Button>
+                                        <Button asChild variant="outline" className="rounded-xl border-white/10">
+                                            <Link href={vaultProduct.url}>
+                                                Details <ArrowRight className="ml-2 h-4 w-4" />
+                                            </Link>
+                                        </Button>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -215,11 +230,11 @@ export default function StoreIndex({
                                     animate={{ opacity: 1, y: 0 }}
                                     transition={{ duration: 0.4, delay: index * 0.05 }}
                                 >
-                                    <Link
-                                        href={`/store/${product.slug}`}
-                                        className="group flex h-full flex-col overflow-hidden rounded-3xl border border-white/5 bg-white/[0.02] transition-all duration-300 hover:border-primary/40 hover:bg-white/[0.04]"
-                                    >
-                                        <div className="relative flex h-40 items-center justify-center overflow-hidden border-b border-white/5 bg-gradient-to-br from-primary/10 via-transparent to-accent/5">
+                                    <div className="group flex h-full flex-col overflow-hidden rounded-3xl border border-white/5 bg-white/[0.02] transition-all duration-300 hover:border-primary/40 hover:bg-white/[0.04]">
+                                        <Link
+                                            href={`/store/${product.slug}`}
+                                            className="relative flex h-40 items-center justify-center overflow-hidden border-b border-white/5 bg-gradient-to-br from-primary/10 via-transparent to-accent/5"
+                                        >
                                             <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-primary/10 blur-3xl" />
                                             <div className="relative flex h-16 w-16 items-center justify-center rounded-2xl border border-white/10 bg-black/40">
                                                 {product.category === 'mcp_server' ? (
@@ -235,15 +250,17 @@ export default function StoreIndex({
                                                     Featured
                                                 </span>
                                             ) : null}
-                                        </div>
+                                        </Link>
 
                                         <div className="flex flex-1 flex-col p-6">
                                             <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-primary">
                                                 {product.category_label}
                                             </p>
-                                            <h3 className="mt-2 font-headline text-xl font-bold text-white transition-colors group-hover:text-primary">
-                                                {product.title}
-                                            </h3>
+                                            <Link href={`/store/${product.slug}`}>
+                                                <h3 className="mt-2 font-headline text-xl font-bold text-white transition-colors group-hover:text-primary">
+                                                    {product.title}
+                                                </h3>
+                                            </Link>
                                             <p className="mt-3 line-clamp-3 flex-1 text-sm leading-relaxed text-neutral-400">
                                                 {product.short_description}
                                             </p>
@@ -281,12 +298,27 @@ export default function StoreIndex({
                                                         ) : null}
                                                     </div>
                                                 </div>
-                                                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 transition-all group-hover:border-primary group-hover:bg-primary/10">
-                                                    <ArrowUpRight className="h-4 w-4 text-neutral-400 transition-colors group-hover:text-primary" />
-                                                </span>
+                                                <div className="flex items-center gap-2">
+                                                    <Button
+                                                        type="button"
+                                                        size="sm"
+                                                        variant="accent"
+                                                        onClick={() => setCheckoutProduct(product)}
+                                                        className="rounded-xl px-4 text-xs font-bold"
+                                                    >
+                                                        Buy Now
+                                                    </Button>
+                                                    <Link
+                                                        href={`/store/${product.slug}`}
+                                                        aria-label={`View ${product.title}`}
+                                                        className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 transition-all hover:border-primary hover:bg-primary/10"
+                                                    >
+                                                        <ArrowUpRight className="h-4 w-4 text-neutral-400 hover:text-primary" />
+                                                    </Link>
+                                                </div>
                                             </div>
                                         </div>
-                                    </Link>
+                                    </div>
                                 </motion.div>
                             ))}
                         </div>
@@ -308,6 +340,11 @@ export default function StoreIndex({
                     </div>
                 </div>
             </div>
+
+            <QuickCheckoutModal
+                product={checkoutProduct}
+                onClose={() => setCheckoutProduct(null)}
+            />
         </>
     );
 }
