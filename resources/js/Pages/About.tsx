@@ -1,4 +1,4 @@
-import { Head, Link } from '@inertiajs/react';
+import { Link } from '@inertiajs/react';
 import {
     ArrowRight,
     CheckCircle,
@@ -13,6 +13,7 @@ import {
 import { AboutSections } from '@/Components/site/about-sections';
 import { AnimatedHeadline } from '@/Components/site/animated-headline';
 import Image from '@/Components/site/Image';
+import { SeoHead } from '@/Components/site/SeoHead';
 import { TextReveal } from '@/Components/site/text-reveal';
 import { Button } from '@/Components/site/ui/button';
 import { Card } from '@/Components/site/ui/card';
@@ -46,9 +47,9 @@ const whyChooseUsItems = [
             'Our team serves clients locally in Junagadh, Ahmedabad, Gandhinagar, and Rajkot, and globally in the US, UK, and Dubai. We understand both local nuances and international search standards.',
     },
     {
-        title: 'Cheap & Custom Web Development',
+        title: 'High-ROI Autonomous AI Infrastructure',
         description:
-            "We don't do one-size-fits-all. Every custom AI agent and website development project is tailored to your business needs at the best, most affordable prices.",
+            "We don't do one-size-fits-all. Every custom AI agent, MCP server, and agentic website is engineered for measurable operational leverage and transparent fixed-scope ROI.",
     },
     {
         title: 'Leading AI Automation & Citations',
@@ -84,12 +85,10 @@ const processSteps = [
 export default function About() {
     return (
         <>
-            <Head title="Our Story">
-                <meta
-                    name="description"
-                    content="Meet SaaSNext — a Gujarat-based AI and automation company building custom AI agents, web apps, and growth systems for clients in Junagadh, Ahmedabad, and worldwide."
-                />
-            </Head>
+            <SeoHead
+                title="About SaaSNext — AI Engineering & Autonomous Business OS"
+                description="Meet SaaSNext, founded by Deepak Bagada in Gujarat, India. We build high-ROI autonomous AI agents, MCP servers, and agentic web systems worldwide."
+            />
 
             <div className="flex flex-col">
                 <section className="pb-20 pt-32 md:pb-28 md:pt-48">
@@ -103,10 +102,11 @@ export default function About() {
                             />
                             <TextReveal>
                                 <p className="text-xl text-muted-foreground md:text-2xl">
-                                    A passionate, Gujarat-based AI and Automation company serving
-                                    Junagadh, Ahmedabad, Gandhinagar, and global markets (USA, UK,
-                                    Dubai). We craft cheap, high-performance digital systems, custom
-                                    web apps, and automated workflows that drive growth.
+                                    A passionate, Gujarat-based AI Engineering &amp; Autonomous Business OS
+                                    company serving Junagadh, Ahmedabad, Gandhinagar, and global
+                                    markets (USA, UK, Dubai). We craft high-performance, high-ROI
+                                    autonomous AI infrastructure, custom web apps, and automated
+                                    workflows that drive measurable growth.
                                 </p>
                             </TextReveal>
                         </div>

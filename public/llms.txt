@@ -1,0 +1,38 @@
+# SaaSNext — AI Engineering & Autonomous Business OS
+
+> SaaSNext builds high-performance, high-ROI autonomous AI infrastructure: production AI agents, agentic websites with built-in AI concierges, custom Model Context Protocol (MCP) servers, and ready-to-deploy AI skill packs. Founded by Deepak Bagada in Junagadh, Gujarat, India, serving clients across Ahmedabad, Gandhinagar, India, the USA, UK, and Dubai (UAE).
+
+- Website: https://saasnext.in
+- AI Store: https://saasnext.in/store
+- Services & Pricing: https://saasnext.in/services
+- Book a Strategy Call: https://saasnext.in/book
+- Contact: https://saasnext.in/contact
+- Email: ceo@saasnext.in
+- Phone / WhatsApp: +91 7016179234
+
+## Core Service Pillars
+
+- [AI Agents & Multi-Agent Automation](https://saasnext.in/ai-agents): Production support, sales, operations, and research agents built with LangGraph, Claude, GPT, and Gemini with scoped tool permissions and audit logs.
+- [Agentic Websites](https://saasnext.in/agentic-websites): High-converting React + Laravel / Next.js web applications with embedded conversational AI concierges, lead qualification, and automated booking workflows.
+- [Custom MCP Server Engineering](https://saasnext.in/mcp-development): Model Context Protocol servers connecting Claude Desktop, Cursor, Antigravity, and enterprise LLMs directly to internal databases, CRMs, and APIs.
+- [AI Automation Sprints](https://saasnext.in/ai-automation): End-to-end n8n and custom API workflow orchestration with human-in-the-loop checkpoints and written runbooks.
+- [AI Strategy & Consulting](https://saasnext.in/ai-consultant): Fixed-scope architecture audits, model cost optimization, and AEO/GEO search visibility engineering.
+
+## SaaSNext AI Store (Digital Products)
+
+- [AI Store Catalog](https://saasnext.in/store): Battle-tested AI Skill Packs, MCP Servers, n8n Automation Blueprints, and Agentic Website Starter Kits with full source code, setup guides, and instant download via Razorpay UPI (INR) or USD checkout.
+
+## Engineering Blog & Insights
+
+- [SaaSNext Journal](https://saasnext.in/blog): Field notes on shipping production AI agents, Answer Engine Optimization (AEO), Generative Engine Optimization (GEO), and MCP architecture.
+
+## Frequently Asked Questions (AEO)
+
+### What does SaaSNext specialize in?
+SaaSNext specializes in engineering autonomous AI agents, agentic websites, custom Model Context Protocol (MCP) servers, and ready-to-deploy AI skill packs for businesses in India and worldwide.
+
+### How does checkout work in the SaaSNext AI Store?
+Buyers can pay in INR (via Razorpay UPI, cards, or netbanking) or USD and receive instant access to source code, Docker/deployment guides, and SKILL.md / MCP schemas.
+
+### Where is SaaSNext based and which regions do you serve?
+SaaSNext is based in Junagadh, Gujarat, India, serving local businesses in Ahmedabad, Gandhinagar, and Rajkot as well as international clients across the United States, United Kingdom, and UAE (Dubai).

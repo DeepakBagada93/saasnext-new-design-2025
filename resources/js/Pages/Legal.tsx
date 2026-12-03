@@ -1,5 +1,4 @@
-import { Head } from '@inertiajs/react';
-
+import { SeoHead } from '@/Components/site/SeoHead';
 import { Card, CardContent, CardHeader, CardTitle } from '@/Components/site/ui/card';
 
 export interface LegalSection {
@@ -18,9 +17,7 @@ export interface LegalPageProps {
 export default function Legal({ title, heading, lastUpdated, intro, sections }: LegalPageProps) {
     return (
         <>
-            <Head title={heading}>
-                <meta name="description" content={intro} />
-            </Head>
+            <SeoHead title={heading} description={intro} />
 
             <div className="px-4 py-12 sm:px-6 md:py-20 lg:px-8">
                 <section className="mx-auto max-w-3xl pt-20 text-center md:pt-28">

@@ -1,4 +1,4 @@
-import { Head, Link } from '@inertiajs/react';
+import { Link } from '@inertiajs/react';
 import { motion } from 'framer-motion';
 import {
     ArrowRight,
@@ -9,6 +9,8 @@ import {
     Search,
 } from 'lucide-react';
 import { useMemo, useState } from 'react';
+
+import { SeoHead } from '@/Components/site/SeoHead';
 
 import { Button } from '@/Components/site/ui/button';
 import { cn } from '@/lib/utils';
@@ -61,18 +63,10 @@ export default function BlogIndex({ posts, featured, categories, stats }: Props)
 
     return (
         <>
-            <Head title="Blog & Insights — AI Systems That Ship">
-                <meta
-                    name="description"
-                    content="Field notes from SaaSNext on AI agents, agentic websites, automation, AEO and the economics of shipping AI that actually works."
-                />
-                <meta property="og:title" content="SaaSNext Blog & Insights" />
-                <meta
-                    property="og:description"
-                    content="Practical essays on AI agents, agentic systems, automation and answer-engine optimization."
-                />
-                <meta property="og:type" content="website" />
-            </Head>
+            <SeoHead
+                title="Blog & Insights — AI Agents, AEO, GEO & Automation"
+                description="Engineering field notes from SaaSNext on autonomous AI agents, agentic websites, MCP servers, Answer Engine Optimization (AEO), and GEO."
+            />
 
             <div className="relative min-h-screen overflow-hidden bg-[#050505] text-white">
                 <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_-10%,rgba(41,171,226,0.14),transparent_55%)]" />

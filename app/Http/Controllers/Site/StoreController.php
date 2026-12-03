@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Site;
 
 use App\Http\Controllers\Controller;
 use App\Models\AiProduct;
+use App\Support\SeoManager;
+use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -25,11 +27,48 @@ class StoreController extends Controller
         ]);
     }
 
-    public function show(AiProduct $product): Response
+    public function show(Request $request, AiProduct $product): Response
     {
         $vaultProduct = $product->slug === 'all-access-skill-vault'
             ? null
             : AiProduct::query()->where('slug', 'all-access-skill-vault')->first();
+
+        $baseUrl = rtrim(config('app.url') ?: 'https://saasnext.in', '/');
+        $productUrl = route('store.show', $product);
+
+        SeoManager::set($request, [
+            'title' => "{$product->title} — {$product->categoryLabel()} · SaaSNext AI Store",
+            'description' => $product->short_description,
+            'canonical' => $productUrl,
+            'og_type' => 'product',
+            'extra_graph' => [
+                [
+                    '@type' => 'Product',
+                    'name' => $product->title,
+                    'description' => $product->short_description,
+                    'category' => $product->categoryLabel(),
+                    'url' => $productUrl,
+                    'brand' => ['@type' => 'Brand', 'name' => 'SaaSNext'],
+                    'seller' => ['@id' => "{$baseUrl}/#organization"],
+                    'offers' => [
+                        [
+                            '@type' => 'Offer',
+                            'priceCurrency' => 'INR',
+                            'price' => (float) $product->price_inr,
+                            'availability' => 'https://schema.org/InStock',
+                            'url' => $productUrl,
+                        ],
+                        [
+                            '@type' => 'Offer',
+                            'priceCurrency' => 'USD',
+                            'price' => (float) $product->price_usd,
+                            'availability' => 'https://schema.org/InStock',
+                            'url' => $productUrl,
+                        ],
+                    ],
+                ],
+            ],
+        ]);
 
         return Inertia::render('Store/Show', [
             'product' => $this->toArray($product),

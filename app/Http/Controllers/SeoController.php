@@ -33,6 +33,19 @@ class SeoController extends Controller
             ['loc' => '/cancellation-and-refund-policy', 'priority' => '0.3', 'changefreq' => 'yearly'],
         ];
 
+        $portfolioIds = [
+            'proj-1', 'proj-2', 'proj-3', 'proj-4', 'proj-5', 'proj-7', 'proj-9',
+            'proj-12', 'proj-13', 'proj-14', 'proj-15', 'proj-16', 'proj-17', 'proj-18',
+            'proj-19', 'proj-20', 'proj-21', 'proj-22', 'proj-23', 'proj-24', 'proj-26',
+            'proj-27', 'proj-28', 'proj-29', 'proj-30', 'proj-31', 'proj-32', 'proj-33',
+        ];
+
+        $portfolioPages = collect($portfolioIds)->map(fn (string $id) => [
+            'loc' => "/portfolio/{$id}",
+            'priority' => '0.7',
+            'changefreq' => 'monthly',
+        ]);
+
         $products = AiProduct::query()
             ->orderBy('sort_order')
             ->get()
@@ -43,7 +56,9 @@ class SeoController extends Controller
                 'lastmod' => $product->updated_at?->toAtomString(),
             ]);
 
-        $urls = collect($staticPages)->merge($products);
+        $urls = collect($staticPages)
+            ->merge($portfolioPages)
+            ->merge($products);
 
         $posts = BlogPost::query()
             ->published()
@@ -85,17 +100,38 @@ class SeoController extends Controller
             'Disallow: /admin/',
             'Disallow: /client/',
             'Disallow: /api/',
+            'Disallow: /dashboard',
+            'Disallow: /profile',
+            '',
+            'User-agent: GPTBot',
+            'Allow: /',
             '',
             'User-agent: OAI-SearchBot',
+            'Allow: /',
+            '',
+            'User-agent: ChatGPT-User',
             'Allow: /',
             '',
             'User-agent: PerplexityBot',
             'Allow: /',
             '',
+            'User-agent: ClaudeBot',
+            'Allow: /',
+            '',
             'User-agent: Claude-Web',
             'Allow: /',
             '',
+            'User-agent: Google-Extended',
+            'Allow: /',
+            '',
+            'User-agent: Applebot-Extended',
+            'Allow: /',
+            '',
+            'User-agent: anthropic-ai',
+            'Allow: /',
+            '',
             'Sitemap: '.url('/sitemap.xml'),
+            '# LLM Context: '.url('/llms.txt'),
             '',
         ]);
 

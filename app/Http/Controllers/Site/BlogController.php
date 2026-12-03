@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Site;
 
 use App\Http\Controllers\Controller;
 use App\Models\BlogPost;
+use App\Support\SeoManager;
+use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -41,12 +43,42 @@ class BlogController extends Controller
         ]);
     }
 
-    public function show(BlogPost $post): Response
+    public function show(Request $request, BlogPost $post): Response
     {
         abort_unless(
             $post->is_published && ($post->published_at === null || $post->published_at->isPast()),
             404,
         );
+
+        $baseUrl = rtrim(config('app.url') ?: 'https://saasnext.in', '/');
+        $canonical = route('blog.show', $post);
+
+        SeoManager::set($request, [
+            'title' => $post->metaTitle(),
+            'description' => $post->metaDescription(),
+            'canonical' => $canonical,
+            'og_type' => 'article',
+            'og_image' => $post->cover_image_url ?: $baseUrl.'/saaasnext.png',
+            'published_time' => optional($post->published_at)->toAtomString(),
+            'tags' => $post->tags ?? [],
+            'extra_graph' => [
+                [
+                    '@type' => 'BlogPosting',
+                    'headline' => $post->title,
+                    'description' => $post->metaDescription(),
+                    'url' => $canonical,
+                    'image' => $post->cover_image_url ?: $baseUrl.'/saaasnext.png',
+                    'datePublished' => optional($post->published_at)->toAtomString(),
+                    'dateModified' => optional($post->updated_at)->toAtomString(),
+                    'author' => [
+                        '@type' => 'Person',
+                        'name' => $post->author_name ?: 'Deepak Bagada',
+                    ],
+                    'publisher' => ['@id' => "{$baseUrl}/#organization"],
+                    'keywords' => implode(', ', $post->tags ?? []),
+                ],
+            ],
+        ]);
 
         $related = BlogPost::query()
             ->published()

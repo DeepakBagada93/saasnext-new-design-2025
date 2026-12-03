@@ -1,7 +1,8 @@
-import { Head, Link, useForm } from '@inertiajs/react';
+import { Link, useForm } from '@inertiajs/react';
 import { ArrowRight, CalendarClock, Mail, Phone, Send } from 'lucide-react';
 import { FormEvent, useEffect } from 'react';
 
+import { SeoHead } from '@/Components/site/SeoHead';
 import { TextReveal } from '@/Components/site/text-reveal';
 import { Button } from '@/Components/site/ui/button';
 import {
@@ -73,12 +74,10 @@ export default function Contact({ flash }: { flash?: { success?: string; error?:
 
     return (
         <>
-            <Head title="Contact — Start an Agentic Website, AI Agent or Automation Project">
-                <meta
-                    name="description"
-                    content="Tell SaaSNext what you want to build: an agentic website, a production AI agent, or a business automation. Share your scope, budget and timeline for a fixed quote."
-                />
-            </Head>
+            <SeoHead
+                title="Contact SaaSNext — Start an AI Agent or Web Project"
+                description="Share your AI agent, agentic website, MCP server, or automation scope with SaaSNext. Receive a fixed-price proposal and timeline within one business day."
+            />
 
             <div className="px-4 py-12 sm:px-6 md:py-20 lg:px-8">
                 <section className="mx-auto max-w-3xl pt-20 text-center md:pt-28">

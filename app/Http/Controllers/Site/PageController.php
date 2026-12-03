@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Site;
 
 use App\Http\Controllers\Controller;
 use App\Mail\ContactConfirmation;
+use App\Support\SeoManager;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
@@ -29,8 +30,13 @@ class PageController extends Controller
         return Inertia::render('Portfolio');
     }
 
-    public function portfolioItem(string $id): Response
+    public function portfolioItem(Request $request, string $id): Response
     {
+        SeoManager::set($request, [
+            'title' => "Case Study {$id} — SaaSNext Portfolio",
+            'description' => 'Explore how SaaSNext engineered high-converting web systems, AI agents, and measurable growth for client projects.',
+        ]);
+
         return Inertia::render('PortfolioDetail', [
             'id' => $id,
         ]);
@@ -91,12 +97,17 @@ class PageController extends Controller
         return Inertia::render('Book');
     }
 
-    public function legal(string $page): Response
+    public function legal(Request $request, string $page): Response
     {
         $pages = config('legal.pages');
         abort_unless(isset($pages[$page]), 404);
 
         $content = $pages[$page];
+
+        SeoManager::set($request, [
+            'title' => "{$content['heading']} · SaaSNext",
+            'description' => $content['intro'],
+        ]);
 
         return Inertia::render('Legal', [
             'title' => $content['heading'],

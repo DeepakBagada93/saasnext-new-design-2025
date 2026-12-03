@@ -5,18 +5,57 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="theme-color" content="#030303">
 
-        @php ob_start(); @endphp
+        @php
+            $seo = \App\Support\SeoManager::resolve(request());
+            ob_start();
+        @endphp
         @inertiaHead
         @php
             $ssrHead = ob_get_clean();
             preg_match('/<title[^>]*>(.*?)<\/title>/is', $ssrHead, $titleMatch);
-            $pageTitle = $titleMatch[1] ?? config('app.name', 'SaaSNext');
+            $ssrTitle = isset($titleMatch[1]) ? trim(html_entity_decode(strip_tags($titleMatch[1]), ENT_QUOTES, 'UTF-8')) : '';
+            $pageTitle = ($ssrTitle !== '' && $ssrTitle !== config('app.name', 'SaaSNext'))
+                ? $ssrTitle
+                : $seo['title'];
+
+            // Strip tags that we render authoritatively server-side to avoid duplicates when SSR is enabled.
             $ssrHead = preg_replace('/<title[^>]*>.*?<\/title>/is', '', $ssrHead);
+            $ssrHead = preg_replace('/<meta[^>]+name=["\']description["\'][^>]*>/is', '', $ssrHead);
+            $ssrHead = preg_replace('/<meta[^>]+property=["\']og:[^"\']+["\'][^>]*>/is', '', $ssrHead);
+            $ssrHead = preg_replace('/<meta[^>]+name=["\']twitter:[^"\']+["\'][^>]*>/is', '', $ssrHead);
+            $ssrHead = preg_replace('/<script[^>]+type=["\']application\/ld\+json["\'][^>]*>.*?<\/script>/is', '', $ssrHead);
         @endphp
-        <title>{!! $pageTitle !!}</title>
+        <title>{{ $pageTitle }}</title>
+        <meta name="description" content="{{ $seo['description'] }}">
+        <meta name="keywords" content="{{ $seo['keywords'] }}">
+        <meta name="robots" content="{{ $seo['robots'] }}">
+        <meta name="author" content="SaaSNext — Deepak Bagada">
         <link rel="icon" type="image/png" href="/icon.png" sizes="any">
         <link rel="apple-touch-icon" href="/icon.png">
-        <link rel="canonical" href="{{ url()->current() }}">
+        <link rel="canonical" href="{{ $seo['canonical'] }}">
+        <link rel="alternate" type="text/plain" title="SaaSNext LLM Context" href="{{ url('/llms.txt') }}">
+
+        <!-- Open Graph -->
+        <meta property="og:locale" content="en_US">
+        <meta property="og:site_name" content="SaaSNext">
+        <meta property="og:type" content="{{ $seo['og_type'] }}">
+        <meta property="og:title" content="{{ $pageTitle }}">
+        <meta property="og:description" content="{{ $seo['description'] }}">
+        <meta property="og:url" content="{{ $seo['canonical'] }}">
+        <meta property="og:image" content="{{ $seo['og_image'] }}">
+        <meta property="og:image:alt" content="{{ $seo['og_image_alt'] }}">
+        @if(!empty($seo['published_time']))
+            <meta property="article:published_time" content="{{ $seo['published_time'] }}">
+        @endif
+        @foreach($seo['tags'] as $tag)
+            <meta property="article:tag" content="{{ $tag }}">
+        @endforeach
+
+        <!-- Twitter Card -->
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="{{ $pageTitle }}">
+        <meta name="twitter:description" content="{{ $seo['description'] }}">
+        <meta name="twitter:image" content="{{ $seo['og_image'] }}">
         <!-- Fonts: Space Grotesk (headings) + PT Sans (body) -->
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -57,54 +96,7 @@
         {!! $ssrHead !!}
 
         <script type="application/ld+json">
-            {!! json_encode([
-                '@context' => 'https://schema.org',
-                '@graph' => [
-                    [
-                        '@type' => 'WebSite',
-                        '@id' => 'https://saasnext.in/#website',
-                        'url' => 'https://saasnext.in',
-                        'name' => 'SaaSNext',
-                        'description' => 'AI Agent Development, Agentic Websites & Custom MCP Servers',
-                        'publisher' => ['@id' => 'https://saasnext.in/#localbusiness'],
-                    ],
-                    [
-                        '@type' => 'LocalBusiness',
-                        '@id' => 'https://saasnext.in/#localbusiness',
-                        'name' => 'SaaSNext',
-                        'url' => 'https://saasnext.in',
-                        'email' => 'ceo@saasnext.in',
-                        'description' => 'SaaSNext builds autonomous AI agents, agentic websites, and custom Model Context Protocol (MCP) servers.',
-                        'founder' => ['@type' => 'Person', 'name' => 'Deepak Bagada'],
-                        'areaServed' => 'Worldwide',
-                        'priceRange' => '$$',
-                    ],
-                    [
-                        '@type' => 'Service',
-                        'name' => 'AI Agent Development & Multi-Agent Orchestration',
-                        'provider' => ['@id' => 'https://saasnext.in/#localbusiness'],
-                        'url' => 'https://saasnext.in/ai-agents',
-                    ],
-                    [
-                        '@type' => 'Service',
-                        'name' => 'Agentic Websites & Autonomous Web Concierges',
-                        'provider' => ['@id' => 'https://saasnext.in/#localbusiness'],
-                        'url' => 'https://saasnext.in/agentic-websites',
-                    ],
-                    [
-                        '@type' => 'Service',
-                        'name' => 'Custom Model Context Protocol (MCP) Server Engineering',
-                        'provider' => ['@id' => 'https://saasnext.in/#localbusiness'],
-                        'url' => 'https://saasnext.in/mcp-development',
-                    ],
-                    [
-                        '@type' => 'Service',
-                        'name' => 'AI APIs & Enterprise RAG Pipeline Engineering',
-                        'provider' => ['@id' => 'https://saasnext.in/#localbusiness'],
-                        'url' => 'https://saasnext.in/services',
-                    ],
-                ],
-            ], JSON_UNESCAPED_SLASHES) !!}
+            {!! json_encode($seo['json_ld'], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
         </script>
     </head>
     <body class="font-body antialiased">

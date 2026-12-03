@@ -1,4 +1,4 @@
-import { Head, Link } from '@inertiajs/react';
+import { Link } from '@inertiajs/react';
 import { ArrowRight, ShieldCheck, Store } from 'lucide-react';
 
 import { Suspense, lazy, useState } from 'react';
@@ -6,6 +6,7 @@ import { Suspense, lazy, useState } from 'react';
 import { CurrencyToggle, useSiteCurrency } from '@/Components/site/currency-toggle';
 import { HeroAI } from '@/Components/site/hero-ai';
 import type { CheckoutModalProduct } from '@/Components/site/quick-checkout-modal';
+import { SeoHead } from '@/Components/site/SeoHead';
 import { TextReveal } from '@/Components/site/text-reveal';
 
 const CTASection = lazy(() =>
@@ -109,12 +110,10 @@ export default function Home({
 
     return (
         <>
-            <Head title="SaaSNext — AI Skill Store, MCP Servers & Automation Kits">
-                <meta
-                    name="description"
-                    content="Buy battle-tested AI Skill Packs, MCP Servers, n8n Automation Blueprints, and Starter Kits with instant Razorpay UPI & USD checkout."
-                />
-            </Head>
+            <SeoHead
+                title="SaaSNext — AI Skill Store, MCP Servers & Autonomous AI Agents"
+                description="SaaSNext builds production AI agents, agentic websites, custom MCP servers, and battle-tested AI skill packs with instant Razorpay UPI & USD checkout."
+            />
 
             <div className="flex min-h-screen flex-col">
                 <HeroAI />

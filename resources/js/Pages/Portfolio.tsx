@@ -1,9 +1,10 @@
-import { Head, Link } from '@inertiajs/react';
+import { Link } from '@inertiajs/react';
 import { motion } from 'framer-motion';
 import { Activity, ArrowRight, Code2 } from 'lucide-react';
 
 import { AnimatedHeadline } from '@/Components/site/animated-headline';
 import { PortfolioGallery } from '@/Components/site/portfolio-gallery';
+import { SeoHead } from '@/Components/site/SeoHead';
 import { TextReveal } from '@/Components/site/text-reveal';
 import { portfolioItems } from '@/lib/data';
 
@@ -12,12 +13,10 @@ export default function Portfolio() {
 
     return (
         <>
-            <Head title="Portfolio — Case Studies">
-                <meta
-                    name="description"
-                    content="See SaaSNext case studies across e-commerce, healthcare, hospitality, manufacturing, and AI — real websites and measurable results."
-                />
-            </Head>
+            <SeoHead
+                title="Portfolio — AI & Web Engineering Case Studies"
+                description="Explore SaaSNext case studies across AI automation, e-commerce, healthcare, hospitality, and high-converting web engineering with measurable ROI."
+            />
 
             <div className="relative overflow-hidden bg-neutral-950">
                 <div className="absolute inset-0 bg-[#050505]" />

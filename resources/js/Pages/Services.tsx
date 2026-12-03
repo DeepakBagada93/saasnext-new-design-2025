@@ -1,9 +1,10 @@
-import { Head, Link } from '@inertiajs/react';
+import { Link } from '@inertiajs/react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Bot, CheckCircle, Clock, Globe, ShieldCheck, Zap } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
 import { CTASection } from '@/Components/site/cta-section';
+import { SeoHead } from '@/Components/site/SeoHead';
 import { ServicesNav } from '@/Components/site/services-nav';
 import { TextReveal } from '@/Components/site/text-reveal';
 import { Button } from '@/Components/site/ui/button';
@@ -65,12 +66,10 @@ export default function Services({ offers }: { offers: OfferCatalog }) {
 
     return (
         <>
-            <Head title="Services — Agentic Websites, AI Agents & Automation">
-                <meta
-                    name="description"
-                    content="Fixed-scope agentic websites, production AI agents, and business automation from SaaSNext. Compare Launch, Growth, Commerce, Single Agent, Agent Team, and Automation Sprint pricing."
-                />
-            </Head>
+            <SeoHead
+                title="AI Services — Agentic Websites, AI Agents & Automation"
+                description="Fixed-scope agentic websites, production AI agents, custom MCP servers, and workflow automation from SaaSNext with transparent pricing and runbooks."
+            />
 
             <div className="min-h-screen bg-black text-white selection:bg-accent selection:text-white">
                 <div className="fixed inset-0 z-0">

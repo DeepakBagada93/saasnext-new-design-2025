@@ -1,7 +1,9 @@
-import { Head, Link, router, usePage } from '@inertiajs/react';
+import { Link, router, usePage } from '@inertiajs/react';
 import axios from 'axios';
 import { motion } from 'framer-motion';
 import { useState } from 'react';
+
+import { SeoHead } from '@/Components/site/SeoHead';
 import {
     ArrowLeft,
     ArrowUpRight,
@@ -136,10 +138,14 @@ export default function StoreShow({
 
     return (
         <>
-            <Head title={product.title}>
-                <meta name="description" content={product.short_description} />
+            <SeoHead
+                title={`${product.title} — ${product.category_label}`}
+                description={product.short_description}
+                ogType="product"
+                canonical={product.url}
+            >
                 <script type="application/ld+json">{JSON.stringify(productJsonLd)}</script>
-            </Head>
+            </SeoHead>
 
             <div className="relative min-h-screen overflow-hidden bg-[#050505] text-white">
                 <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_-10%,rgba(41,171,226,0.12),transparent_55%)]" />

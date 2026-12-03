@@ -1,4 +1,4 @@
-import { Head, Link } from '@inertiajs/react';
+import { Link } from '@inertiajs/react';
 import { motion } from 'framer-motion';
 import {
     ArrowLeft,
@@ -13,6 +13,7 @@ import {
 import { useState } from 'react';
 
 import { Linkedin, Twitter } from '@/Components/site/SocialIcons';
+import { SeoHead } from '@/Components/site/SeoHead';
 import { Button } from '@/Components/site/ui/button';
 import { cn, initials } from '@/lib/utils';
 
@@ -73,12 +74,13 @@ export default function BlogShow({ post, related }: Props) {
 
     return (
         <>
-            <Head title={post.meta_title}>
-                <meta name="description" content={post.meta_description} />
-                <meta property="og:title" content={post.title} />
-                <meta property="og:description" content={post.excerpt} />
-                <meta property="og:type" content="article" />
-                <meta property="og:url" content={post.canonical} />
+            <SeoHead
+                title={post.meta_title}
+                description={post.meta_description}
+                ogType="article"
+                ogImage={post.cover_image_url || undefined}
+                canonical={post.canonical}
+            >
                 {post.published_at ? (
                     <meta property="article:published_time" content={post.published_at} />
                 ) : null}
@@ -89,7 +91,7 @@ export default function BlogShow({ post, related }: Props) {
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
                 />
-            </Head>
+            </SeoHead>
 
             <div className="relative min-h-screen overflow-hidden bg-[#050505] text-white">
                 <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_-10%,rgba(41,171,226,0.12),transparent_55%)]" />

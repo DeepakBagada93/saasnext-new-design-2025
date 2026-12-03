@@ -1,4 +1,4 @@
-import { Head, Link } from '@inertiajs/react';
+import { Link } from '@inertiajs/react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
     ArrowLeft,
@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { FormEvent, useEffect, useState } from 'react';
 
+import { SeoHead } from '@/Components/site/SeoHead';
 import { Button } from '@/Components/site/ui/button';
 import {
     Card,
@@ -162,12 +163,10 @@ export default function Book() {
 
     return (
         <>
-            <Head title="Book a fit call">
-                <meta
-                    name="description"
-                    content="Book a 30-minute strategy call with a SaaSNext engineer. Pick a service, a date and a time slot, and get a scoped plan for your agentic website, AI agent or automation."
-                />
-            </Head>
+            <SeoHead
+                title="Book a 30-Minute AI Strategy Call"
+                description="Schedule a 30-minute discovery call with a SaaSNext engineer. Pick your service, date, and time slot for a scoped AI agent or web automation plan."
+            />
 
             <div className="relative min-h-screen overflow-hidden bg-black py-16 text-white selection:bg-accent selection:text-white md:py-24">
                 <div className="absolute inset-0 z-0">

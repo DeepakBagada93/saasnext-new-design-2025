@@ -1,8 +1,9 @@
-import { Head, Link } from '@inertiajs/react';
+import { Link } from '@inertiajs/react';
 import { motion } from 'framer-motion';
 import { Activity, ArrowLeft, ArrowUpRight, Target } from 'lucide-react';
 
 import Image from '@/Components/site/Image';
+import { SeoHead } from '@/Components/site/SeoHead';
 import { portfolioItems } from '@/lib/data';
 
 export default function PortfolioDetail({ id }: { id: string }) {
@@ -11,7 +12,10 @@ export default function PortfolioDetail({ id }: { id: string }) {
     if (!item) {
         return (
             <>
-                <Head title="Project Not Found — SaaSNext" />
+                <SeoHead
+                    title="Project Not Found — SaaSNext"
+                    description="This SaaSNext case study may have moved. Browse our full AI engineering and web development portfolio."
+                />
                 <div className="flex min-h-screen flex-col items-center justify-center gap-6 px-4 text-center">
                     <p className="font-mono text-sm uppercase tracking-[0.3em] text-accent">404</p>
                     <h1 className="font-headline text-4xl font-bold md:text-5xl">
@@ -34,7 +38,10 @@ export default function PortfolioDetail({ id }: { id: string }) {
 
     return (
         <>
-            <Head title={`${item.title} — Case Study`} />
+            <SeoHead
+                title={`${item.title} — Case Study`}
+                description={`${item.solution} ${item.results}`}
+            />
 
             <div className="relative min-h-screen overflow-hidden bg-neutral-950">
                 <div className="absolute inset-0 bg-[#050505]" />

@@ -1,7 +1,8 @@
-import { Head, Link } from '@inertiajs/react';
+import { Link } from '@inertiajs/react';
 import { ArrowRight, Bot, CheckCircle, Cpu, Globe, ShieldCheck, Zap } from 'lucide-react';
 
 import { CTASection } from '@/Components/site/cta-section';
+import { SeoHead } from '@/Components/site/SeoHead';
 import { TextReveal } from '@/Components/site/text-reveal';
 import {
     Accordion,
@@ -94,10 +95,9 @@ export default function ServiceLanding({
 
     return (
         <>
-            <Head title={title}>
-                <meta name="description" content={description} />
+            <SeoHead title={title} description={description}>
                 <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
-            </Head>
+            </SeoHead>
 
             <div className="relative overflow-hidden bg-black text-white">
                 <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_-10%,rgba(242,106,46,0.16),transparent_55%)]" />

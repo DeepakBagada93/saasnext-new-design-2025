@@ -1,4 +1,4 @@
-import { Head, Link } from '@inertiajs/react';
+import { Link } from '@inertiajs/react';
 import { motion } from 'framer-motion';
 import {
     ArrowRight,
@@ -8,6 +8,8 @@ import {
     Store as StoreIcon,
 } from 'lucide-react';
 import { useMemo, useState } from 'react';
+
+import { SeoHead } from '@/Components/site/SeoHead';
 
 import { CurrencyToggle, useSiteCurrency } from '@/Components/site/currency-toggle';
 import {
@@ -86,12 +88,10 @@ export default function StoreIndex({
 
     return (
         <>
-            <Head title="AI Store — Prebuilt Agents, MCP Servers & Skill Packs">
-                <meta
-                    name="description"
-                    content="Buy production-ready AI agents, Model Context Protocol servers, agentic websites, and AI skill packs from SaaSNext. Full source code included."
-                />
-            </Head>
+            <SeoHead
+                title="AI Store — Prebuilt AI Agents, MCP Servers & Skill Packs"
+                description="Buy production-ready AI agents, Model Context Protocol (MCP) servers, n8n automation blueprints, and AI skill packs with full source code and instant delivery."
+            />
 
             <div className="relative min-h-screen overflow-hidden bg-[#050505] text-white">
                 <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_-10%,rgba(41,171,226,0.14),transparent_55%)]" />
