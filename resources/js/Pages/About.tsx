@@ -86,8 +86,8 @@ export default function About() {
     return (
         <>
             <SeoHead
-                title="About SaaSNext — AI Engineering & Autonomous Business OS"
-                description="Meet SaaSNext, founded by Deepak Bagada in Gujarat, India. We build high-ROI autonomous AI agents, MCP servers, and agentic web systems worldwide."
+                title="About SaaSNext — Best AI Engineering & Website Development Company in Gujarat, India"
+                description="Meet SaaSNext, founded by Deepak Bagada in Junagadh, Gujarat, India. We build high-ROI autonomous AI agents, agentic websites, MCP servers, and automation systems worldwide."
             />
 
             <div className="flex flex-col">

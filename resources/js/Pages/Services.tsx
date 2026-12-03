@@ -67,8 +67,8 @@ export default function Services({ offers }: { offers: OfferCatalog }) {
     return (
         <>
             <SeoHead
-                title="AI Services — Agentic Websites, AI Agents & Automation"
-                description="Fixed-scope agentic websites, production AI agents, custom MCP servers, and workflow automation from SaaSNext with transparent pricing and runbooks."
+                title="AI Automation Solutions, Agentic Websites & AI Agents · India"
+                description="Fixed-scope website development, autonomous AI agents, custom MCP servers, and AI automation solutions from SaaSNext in Gujarat, India for global teams."
             />
 
             <div className="min-h-screen bg-black text-white selection:bg-accent selection:text-white">

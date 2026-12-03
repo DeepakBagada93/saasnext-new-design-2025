@@ -35,4 +35,4 @@ SaaSNext specializes in engineering autonomous AI agents, agentic websites, cust
 Buyers can pay in INR (via Razorpay UPI, cards, or netbanking) or USD and receive instant access to source code, Docker/deployment guides, and SKILL.md / MCP schemas.
 
 ### Where is SaaSNext based and which regions do you serve?
-SaaSNext is based in Junagadh, Gujarat, India, serving local businesses in Ahmedabad, Gandhinagar, and Rajkot as well as international clients across the United States, United Kingdom, and UAE (Dubai).
+SaaSNext is a leading website development company and AI automation agency based in Junagadh, Gujarat, India, serving local businesses in Ahmedabad, Gandhinagar, Rajkot, Surat, and Vadodara as well as international clients across the United States, United Kingdom, UAE (Dubai), and worldwide.

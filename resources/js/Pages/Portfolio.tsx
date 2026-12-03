@@ -14,8 +14,8 @@ export default function Portfolio() {
     return (
         <>
             <SeoHead
-                title="Portfolio — AI & Web Engineering Case Studies"
-                description="Explore SaaSNext case studies across AI automation, e-commerce, healthcare, hospitality, and high-converting web engineering with measurable ROI."
+                title="Portfolio — Website Development & AI Automation Case Studies"
+                description="Explore SaaSNext case studies across AI automation, e-commerce, healthcare, hospitality, and high-converting website development in Gujarat, India & worldwide."
             />
 
             <div className="relative overflow-hidden bg-neutral-950">

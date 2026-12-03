@@ -11,15 +11,15 @@ class SeoTest extends TestCase
     public function test_public_pages_render_server_side_meta_title_description_and_json_ld(): void
     {
         $routes = [
-            '/' => 'SaaSNext — AI Skill Store, MCP Servers & Autonomous AI Agents',
-            '/services' => 'AI Services — Agentic Websites, AI Agents & Automation',
+            '/' => 'SaaSNext — Best AI Agent, Agentic Website & Automation Company in Gujarat, India & Worldwide',
+            '/services' => 'AI Automation Solutions, Agentic Websites & AI Agents · SaaSNext India',
             '/ai-agents' => 'AI Agents & Automation',
             '/agentic-websites' => 'Agentic Websites',
             '/mcp-development' => 'MCP Server Development',
-            '/portfolio' => 'Portfolio — AI & Web Engineering Case Studies',
-            '/about' => 'About SaaSNext — AI Engineering & Autonomous Business OS',
-            '/contact' => 'Contact SaaSNext — Start an AI Agent or Web Project',
-            '/book' => 'Book a 30-Minute AI Strategy Call',
+            '/portfolio' => 'Portfolio — Website Development & AI Automation Case Studies',
+            '/about' => 'About SaaSNext — Best AI Engineering & Website Development Company in Gujarat, India',
+            '/contact' => 'Contact SaaSNext — Hire AI Agent & Website Developers in India',
+            '/book' => 'Book a 30-Minute AI & Website Strategy Call',
         ];
 
         foreach ($routes as $uri => $expectedTitlePart) {

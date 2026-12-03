@@ -75,8 +75,8 @@ export default function Contact({ flash }: { flash?: { success?: string; error?:
     return (
         <>
             <SeoHead
-                title="Contact SaaSNext — Start an AI Agent or Web Project"
-                description="Share your AI agent, agentic website, MCP server, or automation scope with SaaSNext. Receive a fixed-price proposal and timeline within one business day."
+                title="Contact SaaSNext — Hire AI Agent & Website Developers in India"
+                description="Start your AI agent, agentic website, custom MCP server, or AI automation project with SaaSNext. Get a fixed-price proposal within one business day."
             />
 
             <div className="px-4 py-12 sm:px-6 md:py-20 lg:px-8">

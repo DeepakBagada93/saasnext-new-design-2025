@@ -111,8 +111,8 @@ export default function Home({
     return (
         <>
             <SeoHead
-                title="SaaSNext — AI Skill Store, MCP Servers & Autonomous AI Agents"
-                description="SaaSNext builds production AI agents, agentic websites, custom MCP servers, and battle-tested AI skill packs with instant Razorpay UPI & USD checkout."
+                title="SaaSNext — Best AI Agent, Agentic Website & Automation Company in Gujarat, India & Worldwide"
+                description="SaaSNext is a premier AI engineering & website development company in Gujarat, India serving global clients. We build autonomous AI agents, agentic websites, custom MCP servers, and AI automation solutions."
             />
 
             <div className="flex min-h-screen flex-col">
