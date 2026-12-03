@@ -6,11 +6,10 @@ export function Logo({ className }: { className?: string }) {
   return (
     <Link href="/" className={cn("flex items-center gap-2", className)}>
       <Image 
-        src="/saaasnext.png" 
+        src="/saaasnext-logo.png" 
         alt="SaaSNext Logo" 
         width={132} 
-        height={32} 
-        style={{ height: 'auto' }}
+        height={34} 
         priority
       />
     </Link>

@@ -1,17 +1,24 @@
 import { Head, Link } from '@inertiajs/react';
 import { ArrowRight, ShieldCheck, Store } from 'lucide-react';
 
-import { useState } from 'react';
+import { Suspense, lazy, useState } from 'react';
 
-import { CTASection } from '@/Components/site/cta-section';
 import { CurrencyToggle, useSiteCurrency } from '@/Components/site/currency-toggle';
 import { HeroAI } from '@/Components/site/hero-ai';
-import {
-    QuickCheckoutModal,
-    type CheckoutModalProduct,
-} from '@/Components/site/quick-checkout-modal';
+import type { CheckoutModalProduct } from '@/Components/site/quick-checkout-modal';
 import { TextReveal } from '@/Components/site/text-reveal';
-import { Timeline } from '@/Components/site/timeline';
+
+const CTASection = lazy(() =>
+    import('@/Components/site/cta-section').then((m) => ({ default: m.CTASection })),
+);
+const QuickCheckoutModal = lazy(() =>
+    import('@/Components/site/quick-checkout-modal').then((m) => ({
+        default: m.QuickCheckoutModal,
+    })),
+);
+const Timeline = lazy(() =>
+    import('@/Components/site/timeline').then((m) => ({ default: m.Timeline })),
+);
 import {
     Accordion,
     AccordionContent,
@@ -258,7 +265,9 @@ export default function Home({
                     </div>
                 </section>
 
-                <Timeline />
+                <Suspense fallback={null}>
+                    <Timeline />
+                </Suspense>
 
                 {/* Why SaaSNext */}
                 <section className="bg-[#050505] py-20 md:py-28">
@@ -321,13 +330,19 @@ export default function Home({
                     </div>
                 </section>
 
-                <CTASection />
+                <Suspense fallback={null}>
+                    <CTASection />
+                </Suspense>
             </div>
 
-            <QuickCheckoutModal
-                product={checkoutProduct}
-                onClose={() => setCheckoutProduct(null)}
-            />
+            {checkoutProduct ? (
+                <Suspense fallback={null}>
+                    <QuickCheckoutModal
+                        product={checkoutProduct}
+                        onClose={() => setCheckoutProduct(null)}
+                    />
+                </Suspense>
+            ) : null}
         </>
     );
 }

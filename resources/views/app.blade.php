@@ -23,16 +23,31 @@
         <link
             href="https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap"
             rel="stylesheet"
+            media="print"
+            onload="this.media='all'"
         >
+        <noscript>
+            <link
+                href="https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+                rel="stylesheet"
+            >
+        </noscript>
 
-        <!-- Google Analytics (GA4) + Google Ads -->
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-7WV5GJXKXS"></script>
+        <!-- Google Analytics (GA4) + Google Ads (deferred until after load) -->
         <script>
             window.dataLayer = window.dataLayer || [];
             function gtag() { dataLayer.push(arguments); }
-            gtag('js', new Date());
-            gtag('config', 'G-7WV5GJXKXS', { page_path: window.location.pathname });
-            gtag('config', 'AW-16689867019', { page_path: window.location.pathname });
+            window.addEventListener('load', function () {
+                setTimeout(function () {
+                    var s = document.createElement('script');
+                    s.async = true;
+                    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-7WV5GJXKXS';
+                    document.head.appendChild(s);
+                    gtag('js', new Date());
+                    gtag('config', 'G-7WV5GJXKXS', { page_path: window.location.pathname });
+                    gtag('config', 'AW-16689867019', { page_path: window.location.pathname });
+                }, 1200);
+            });
         </script>
 
         <!-- Scripts -->
