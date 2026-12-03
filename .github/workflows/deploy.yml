@@ -30,6 +30,11 @@ jobs:
       - name: Install Composer dependencies
         run: composer install --no-interaction --prefer-dist --optimize-autoloader
 
+      - name: Install npm dependencies & build Vite assets
+        run: |
+          npm ci --legacy-peer-deps
+          npm run build
+
       - name: Prepare test environment & run PHPUnit
         run: |
           cp .env.example .env
@@ -38,11 +43,6 @@ jobs:
 
       - name: Install production Composer dependencies
         run: composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
-
-      - name: Install npm dependencies & build Vite assets
-        run: |
-          npm ci --legacy-peer-deps
-          npm run build
 
       - name: Deploy to Hostinger via SSH + Rsync
         env:
